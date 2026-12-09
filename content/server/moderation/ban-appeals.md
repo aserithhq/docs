@@ -22,10 +22,10 @@ Configure in **Dashboard → Ban Appeals** (`/dashboard/<id>/appeals`):
 - **7-Day Wait After Denial:** If an appeal is denied, the member must wait **7 days** before submitting another.
 - **Rate Limits:** Repeated failed attempts are rate-limited automatically.
 
-## Staff Review & Atomic Auto-Unban
+## Staff Review & Safe Auto-Unban
 
 Review open and resolved appeals in **Dashboard → Ban Appeals** (`/dashboard/<id>/appeals`):
 
-- **Accept:** Aserith **unbans the member in Discord first**, then marks the appeal `accepted` with your optional note. If the Discord unban fails (for example, missing `Ban Members` permission), the appeal stays `open` so nothing falls out of sync.
-- **Deny:** Marks the appeal `denied` with an optional note and starts the 7-day re-appeal wait.
+- **Accept:** Aserith **unbans the member in Discord first**, then marks the appeal **Accepted** with your optional note. If the Discord unban fails (for example, missing `Ban Members` permission), the appeal stays **Open** so nothing falls out of sync.
+- **Deny:** Marks the appeal **Denied** with an optional note and starts the 7-day re-appeal wait.
 - **Permissions & Auditing:** Managed via the delegable **Ban appeals** [dashboard module](/docs/reference/permissions). Aserith needs `Ban Members` in Discord to check bans and unban accepted members. Every settings change and appeal decision is recorded in the audit log.

@@ -367,6 +367,22 @@
           "url": "/docs/finance/terminal-navigation"
         }
       ]
+    },
+    {
+      "type": "folder",
+      "name": "Server",
+      "children": [
+        {
+          "type": "page",
+          "name": "Member Verification & Anti-Alt Gate",
+          "url": "/docs/server/verification"
+        },
+        {
+          "type": "page",
+          "name": "Community Suggestions & Public Roadmap",
+          "url": "/docs/server/suggestions"
+        }
+      ]
     }
   ]
 }

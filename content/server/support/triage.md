@@ -2,35 +2,42 @@
 
 ## Ticket Lifecycle
 
-| Status | Meaning |
+| Status | What it means |
 |---|---|
-| **Active (AI)** | Eiryn answers inside the private thread using approved [Server Knowledge](/docs/ai/knowledge), reviewed Memories, enabled readable channels/forums, and thread context (never private threads or personal tools) |
-| **Waiting for staff** | Escalated to moderators (member asked for a human in any language, AI lacked enough evidence, or AI was unavailable) |
-| **Staff replied** | A moderator responded from Discord or directly from the web queue |
-| **Closed** | Closed by the member, staff, AI (when resolved), or the inactivity timeout |
+| **Active (AI)** | Eiryn answers inside the private thread using your approved [Server Knowledge](/docs/ai/knowledge), saved Memories, and enabled channels/forums |
+| **Waiting for staff** | Handed off to moderators because the member asked for a human (in any language), Eiryn wasn't sure enough to answer, or AI was unavailable |
+| **Staff replied** | A moderator replied from Discord or directly from the web queue |
+| **Closed** | Closed by the member, staff, Eiryn (once resolved), or the inactivity timer |
 
-## Fail-Closed Moderator Handoff
+## Automatic Staff Handoff
 
 Support Desk never leaves a member stuck without help:
 
-- If server AI is off, the member opted out of AI, access is denied, or AI quota is exhausted, the ticket switches straight to **Waiting for staff**, notifies the member, and pings your configured staff channel.
-- During active AI triage, Eiryn can call `escalate_to_moderator` whenever human help is requested or knowledge is insufficient, or `close_ticket` once the issue is resolved.
+- If server AI is off, the member opted out of AI, or your AI allowance is used up, the ticket switches straight to **Waiting for staff**, lets the member know, and pings your staff channel.
+- During AI triage, Eiryn automatically hands off to staff whenever someone asks for a human or the answer isn't in your server's knowledge, and can close the ticket once the member confirms the issue is solved.
 
-## Turning Resolved Tickets into Memories
+## Turning Solved Tickets into Memories
 
-Build a self-improving knowledge base from real staff resolutions:
+Turn real staff answers into reusable knowledge so your team never answers the same question twice:
 
-- **Discord Shortcut & Queue Badges:** Closed tickets with a human staff reply show a **Save to Memories** button in Discord, and the web queue (`/dashboard/<id>/support/queue`) includes `In Memories` badges plus a `Not in Memories` filter.
-- **Smart AI Drafting:** Promotion reads the transcript to draft a generalized title, tags, question, and resolution while stripping personal names, mentions, emails, phone numbers, and IDs. Drafts are cached per transcript, support instant skip (with an 18-second server timeout), skip AI automatically if any participant opted out, and flag similar existing memories to prevent duplicates.
-- **Scope, Audience & Graph:** New promoted memories default to `support` scope (triage only) and can be opened to `general` (Server Knowledge + Support Desk). Manage tags, `[[WikiLink]]` connections, the interactive **Memory Graph**, revisions, AI compaction, and archive recovery in **Dashboard → Knowledge Base** (`/dashboard/<id>/knowledge`).
+- **One-click save:** Closed tickets with a human staff reply show a **Save to Memories** button in Discord and in the web queue (`/dashboard/<id>/support/queue`), where you can filter by `In Memories` or `Not in Memories`.
+- **Privacy-first drafting:** Eiryn drafts a clean title, tags, question, and solution while automatically removing personal names, mentions, emails, phone numbers, and IDs. It also flags similar existing memories to avoid duplicates.
+
+:::details Memory scope, graph & advanced controls
+
+- Promoted ticket memories start scoped to **Support Desk** and can be opened to **General** (so `/ask-server` and chat can use them too).
+- Manage tags, linked notes (`[[WikiLink]]`), the visual **Memory Graph**, revision history, compaction, and archived memories in **Dashboard → Knowledge Base** (`/dashboard/<id>/knowledge`).
+- If any participant in a ticket opted out of AI, drafting skips AI automatically so staff can write the memory manually.
+
+:::
 
 ## Live Queue & Settings
 
-- **Live Web Queue (`/dashboard/<id>/support/queue`):** Filter by status or memory state, watch live streaming transcripts, reply to Discord threads from the browser, escalate, close, reopen, or promote tickets to Memories.
+- **Live Web Queue (`/dashboard/<id>/support/queue`):** Filter by status or memory state, watch live replies, respond to Discord threads from your browser, escalate, close, reopen, or save to Memories.
 - **Settings (`/dashboard/<id>/support/settings`):**
-  - **Open Tickets Cap:** Maximum open tickets per user (`0` = unlimited), up to your plan cap in [Support desks](/docs/reference/pricing#support-desks).
-  - **Inactivity Timeout:** Auto-close idle tickets within the range in [Support desks](/docs/reference/pricing#support-desks), or `0` to disable.
-  - **Reopen Ping Cooldown:** Rate-limits staff notifications when a ticket is reopened repeatedly.
-  - **Transcript Retention:** Closed ticket transcripts are kept for a server-configurable period (30 days by default, bounded by [Support desks](/docs/reference/pricing#support-desks)) before automatic purge.
+  - **Open Tickets Cap:** Max open tickets per member (`0` = unlimited, up to your plan cap in [Support desks](/docs/reference/pricing#support-desks)).
+  - **Inactivity Timeout:** Auto-close idle tickets after a set time (`0` to disable).
+  - **Reopen Ping Cooldown:** Prevents repeated staff pings if a ticket is reopened back-to-back.
+  - **Transcript Retention:** Closed transcripts auto-delete after your chosen retention window (30 days by default).
 
 ![Support Desk AI triage and escalation](/images/feature_supportdesk_ai_escalation.png)

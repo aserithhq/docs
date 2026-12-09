@@ -35,17 +35,19 @@ Every server has a built-in **Memories** source in **Dashboard → Knowledge Bas
 
 ## Web & Documentation Crawling
 
-When you add a **Web Page (URL)** source pointing to a single page or documentation root:
+When you add a **Web Page (URL)** source pointing to a single page or documentation root, Aserith automatically reads your site's pages so `/ask-server` can cite the exact subpage where each answer lives.
 
-- **HTML to Markdown:** Converts HTML into structured Markdown (keeping headings, tables, lists, and code blocks while stripping navbars, footers, search boxes, and scripts).
-- **Sitemap & Link Traversal:** Checks `/sitemap.xml` first to discover URLs matching your base path prefix; otherwise traverses same-site links within that prefix up to **8 hops deep**, **50 pages**, **100 fetch attempts**, **15 seconds per request**, and a **4-minute** total budget. Knowledge crawls do not follow redirects.
-- **Subpage Citations:** Each subpage keeps its exact URL and title, so `/ask-server` cites the exact page where the answer lives.
-- **Bot Identity (Webmasters):** Crawl requests send:
+:::details For website owners (crawler limits & User-Agent)
+
+- **Sitemap & Link Discovery:** Checks `/sitemap.xml` first to find URLs under your base path; otherwise follows same-site links up to **8 hops deep**, **50 pages**, **100 fetch attempts**, **15 seconds per request**, and a **4-minute** total budget (redirects are not followed).
+- **Clean Extraction:** Converts HTML into structured Markdown while stripping navbars, footers, search boxes, and scripts.
+- **Bot Identity:** If your docs site sits behind Cloudflare WAF or custom bot rules, allowlist:
   ```text
-  User-Agent: ChilledChinoBot/4.0 (+https://chilledchino.com/docs/ai/knowledge)
+  User-Agent: AserithBot/4.0 (+https://aserith.com/docs/ai/knowledge)
   ```
-  If your docs site sits behind Cloudflare WAF or custom bot rules, allowlist this User-Agent.
-- **Crawl Inspector:** Expand any Web Page source on the dashboard to inspect discovery mode (sitemap vs crawler), duration, character count, and every crawled subpage.
+- **Crawl Inspector:** Expand any Web Page source on the dashboard to see how pages were discovered, duration, character count, and every indexed subpage.
+
+:::
 
 ## Audience & Privacy Rules
 

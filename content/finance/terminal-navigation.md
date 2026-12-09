@@ -18,7 +18,7 @@ Press `/` anywhere outside an input to focus `CMD>`, or click `?` inside the bar
 | **Wire Filter** | `ALL`, `FED`, `SEC`, `GDELT`, `MACRO` | Filters the Live Wire by source/category and opens the right column |
 | **Toggle Live TV** | `TV` | Shows or hides the Live Financial Television drawer |
 | **Toggle Movers** | `MOVERS` | Shows or hides the Market Movers & DEX drawer |
-| **Toggle Console** | `LOG` or `CONSOLE` | Shows or hides the bottom Pipeline Telemetry Console |
+| **Toggle Console** | `LOG` or `CONSOLE` | Shows or hides the bottom live activity console |
 | **Command Help** | `HELP` or `?` | Opens the interactive command reference |
 
 ## Symbol Switcher, Grids & Layout
@@ -26,14 +26,14 @@ Press `/` anywhere outside an input to focus `CMD>`, or click `?` inside the bar
 - **Active Symbol Bar:** Shows the active symbol (`BINANCE:BTCUSDT`), lets you type to search presets/perps/cached snapshots, and displays live mark price, 8h funding rate, 15m whale net delta, and a 1-click `+ Alert` button.
 - **Grid Modes (`1x1`, `2x1`, `2x2`):** Splits the chart area into 1, 2, or 4 charts. Secondary panes in `2x1` and `2x2` track `BTC`/`ETH`, `NVDA`, and `SPY`.
 - **Desk Presets (`perps`, `macro`, `dex`, `news`):** One-click layouts that open the matching Left Desk tab and panels.
-- **Saved Layout:** Column widths, split percentages, drawer visibility, active symbol, and watchlist are saved in browser `localStorage` (`aserith.financial.layout.v2`).
-- **Ticker Tape:** Smoothly scrolls cached macro, TradFi, and quote snapshots (`PAUSE` / `SCROLL` toggle). Pauses automatically on hover or when the browser tab is hidden.
+- **Saved Layout:** Column widths, split sizes, open drawers, active symbol, and watchlist are saved automatically in your browser.
+- **Ticker Tape:** Smoothly scrolls live macro and market quotes (`PAUSE` / `SCROLL` toggle), pausing automatically when you hover or switch tabs.
 
 ## Mobile & Foldable Layout
 
-On screens narrower than `xl` (`1280px`), the terminal switches to a 4-tab bottom bar while keeping a compact `AI View` mini-chart preview (`h-28`) visible on non-chart tabs:
+On smaller screens and phones, the terminal switches to a 4-tab bottom bar while keeping a compact **AI View** mini-chart visible above non-chart tabs:
 
-- **Chart + Book:** Spacious chart view (`74dvh`, TradingView side drawing rail hidden on phones) with the Order Book & Market Trades scrollable underneath.
+- **Chart + Book:** Full-height chart view with the Order Book and Market Trades scrollable underneath.
 - **Desk:** Access `Alerts`, `Subs`, `Perps`, `Watch`, `Risk`, `Cal`, and `Eiryn`.
 - **Movers:** CoinXview Gainers, Losers, Volume Leaders, 15m Anomalies, and DEX Pools.
 - **Wire:** Live News Stream, Poller Status Matrix, and Live TV.

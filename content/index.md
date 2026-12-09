@@ -4,13 +4,12 @@ Aserith (formerly ChilledChino) is a Discord bot and web workspace with **Eiryn*
 
 ## Start Here
 
-| If you want to... | Go to |
-|---|---|
-| Add Aserith to a server or account | [Getting Started](/docs/getting-started) |
-| See the standout capabilities quickly | [Top Features](/docs/top-features) |
-| Browse every feature in one table | [Master Feature List](/docs/features) |
-| Jump straight to a goal | [I want to...](/docs/goals) |
-| Check live commands, modules, or plan caps | [Commands](/docs/reference/commands) · [Permissions](/docs/reference/permissions) · [Pricing](/docs/reference/pricing) |
+:::cards
+- [Getting Started](/docs/getting-started) Add Aserith to your server or personal account in 2 minutes.
+- [Top Features](/docs/top-features) See the standout tools that replace multiple bots at once.
+- [I want to...](/docs/goals) Jump straight to a goal-oriented setup recipe.
+- [Commands & Pricing](/docs/reference/commands) Check live commands, permissions, and plan limits.
+:::
 
 ## Product Surfaces
 

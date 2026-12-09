@@ -1,70 +1,75 @@
 # Game Server Monitor
 
-Track availability, player counts, and custom server telemetry from Discord and **Dashboard → Game Server Monitor** (`/dashboard/<id>/game-server-monitor`). Access is controlled by the **Game server monitor** [module](/docs/reference/permissions).
-
-## Data Sources
-
-| Monitor type | Sources | How status (`Online` / `Offline`) is decided |
-|---|---|---|
-| **Supported game** (`java`, `bedrock`, `source`, `fivem`) | **Poll + optional Push** (hybrid) | Decided by the game probe. Optional API keys push extra `custom.*` metrics alongside probed stats |
-| **Custom / unsupported** (`custom`) | **Push only** | Decided solely by incoming API pushes or heartbeats (`{"heartbeat": true}`). Marked offline if no push arrives within `offlineAfterSeconds` |
+Track live server status, player counts, and custom metrics from Discord and **Dashboard → Game Server Monitor** (`/dashboard/<id>/game-server-monitor`). Access is controlled by the **Game server monitor** [permission](/docs/reference/permissions).
 
 ## Supported Games
 
-| Key | Game | Default port | Protocol & reported metrics |
-|---|---|---|---|
-| `java` | Minecraft Java | `25565` | TCP Server List Ping (resolves `_minecraft._tcp` SRV records on default port): `players`, `maxPlayers`, `version`, `motd`, `latency` |
-| `bedrock` | Minecraft Bedrock | `19132` | UDP RakNet ping: `players`, `maxPlayers`, `version`, `motd`, `latency` |
-| `source` | Source Engine | `27015` | UDP A2S_INFO query: `players`, `maxPlayers`, `version`, `name`, `latency` |
-| `fivem` | FiveM | `30120` | HTTP status endpoints: `players`, `maxPlayers`, `name`, `mode`, `latency` |
+| Game | Default Port | What Aserith tracks automatically |
+|---|---|---|
+| **Minecraft Java** | `25565` | Online/offline status, players, max players, version, MOTD banner, latency (supports SRV domains) |
+| **Minecraft Bedrock** | `19132` | Online/offline status, players, max players, version, MOTD banner, latency |
+| **Source Engine** (CS2, TF2, GMod, Rust, etc.) | `27015` | Online/offline status, players, max players, version, server name, latency |
+| **FiveM** | `30120` | Online/offline status, players, max players, server name, game mode, latency |
+| **Custom / Other** | Push-based | Any custom metrics and uptime heartbeats sent using a metric key |
 
-- **Public Addresses Only:** Loopback, private, link-local, metadata, and `.local` / `.internal` targets are blocked on save and on DNS/SRV resolution.
-- **Intervals & Limits:** Probe intervals run from `30s` (paid plans) or `60s` (Free plan) up to `24h`. Server limits and history retention follow your plan (see [Pricing and Limits](/docs/reference/pricing)).
+- **Public addresses only:** Private/local network addresses are blocked for security.
+- **Check intervals & history:** Checks run every 30s (paid plans) or 60s (Free plan) up to 24h. Server limits and history retention follow your plan in [Pricing and Limits](/docs/reference/pricing).
 
-## Custom Metrics & API Keys (`mtr_...`)
+## Discord Status Cards, Alerts & History
 
-Create keys after adding a monitor, on its details page (`/dashboard/<id>/game-server-monitor/<serverId>` → **Metric keys**):
+- **Live Status Channel:** Pick a channel for a single auto-updating status embed (or leave it empty for dashboard-only tracking), plus an optional alert channel.
+- **Charts & MOTD Banner:** Attach a 24-hour player/latency/custom chart, or (for Minecraft Java & Bedrock) a rendered server MOTD banner with colors, player count, and icon.
+- **Smart Alerts:** Set an offline grace period (60s to 24h) before marking a server down, plus up to **20 alert rules** per server (when a metric changes, rises at or above a threshold, or drops at or below a threshold), alongside low/high player and down/recovery alerts.
+- **Public Status Page:** Optionally share live server cards on your server's public page (`/s/<slug>/monitor`).
 
-1. Pick a key mode:
-   - **Aserith plugin:** Give the key a name only. Download the plugin build for your Minecraft loader or proxy at [app.aserith.com](https://app.aserith.com). When it reports metrics, Aserith automatically registers new `custom.*` fields (with friendly labels and units for known metrics, plus safe fallback labels for newer plugin versions) up to **50 custom metrics** per server. Use **Clear unused metrics** to remove stale fields not pinned to status display, charts, or alert rules.
-   - **Post myself:** Name the key and declare up to **20** fixed fields (`key`, display `label`, type `number` or `text`, optional `unit`, and whether numbers chart). If two manual keys define the same field key, label/type/unit/chart settings must match.
-2. Copy the generated `mtr_...` token right away (only a SHA-256 hash is stored, so it cannot be viewed again).
-3. For **Custom / unsupported** monitors, open **Edit** after creating a key to pick which `custom.*` fields show in Discord, choose a chart metric, or set alert rules.
+## Custom Metrics & Minecraft Plugin
 
-Up to **5 active keys** and **50 custom metrics** (`custom.<key>`) are allowed per monitored server. Rate limits are enforced per key and per server: **1 accepted push per 15s per key** and **5 per 15s per server** on Free plans, or **1 per 10s per key** and **5 per 10s per server** on paid plans. Raw push samples are kept for 48 hours and then thinned to 15-minute buckets for the rest of your retention window.
+Want TPS, memory usage, or custom telemetry alongside player counts? Create a **Metric Key** on your monitor's details page (`/dashboard/<id>/game-server-monitor/<serverId>` → **Metric keys**):
 
-## Aserith Minecraft Plugin Setup
+:::warning Copy your metric key right away
+Generated `mtr_...` keys are hashed immediately and cannot be viewed again. If you lose a key, revoke it and create a new one.
+:::
 
-The official collector supports Bukkit / Spigot / Paper, Folia, Fabric / Quilt (including 26.x), Forge, NeoForge (including 26.x), Sponge, Velocity, BungeeCord, and a standalone Vanilla sidecar:
+:::tabs
+=== Minecraft Plugin (Easiest)
+1. Create an **Aserith plugin** key on `/dashboard/<id>/game-server-monitor/<serverId>` → **Metric keys**.
+2. Download the JAR for Paper, Spigot, Folia, Fabric, Forge, NeoForge, Sponge, Velocity, BungeeCord, or Vanilla at [apps.aserith.com](https://apps.aserith.com).
+3. Drop it into `plugins/` or `mods/`, start once, and paste your key into `config/aserith-metrics.toml`. Aserith registers up to **50 metrics** automatically.
 
-1. Download the JAR for your server loader from **[app.aserith.com](https://app.aserith.com)**.
-2. Place the JAR in your server's `plugins/` or `mods/` directory (or run `java -jar aserith-minecraft-metrics-vanilla-<version>.jar <server-root> <port>` for Vanilla), then start the server once to generate `config/aserith-metrics.toml`.
-3. Paste your **Aserith plugin** `mtr_...` token into `config/aserith-metrics.toml` and restart:
+=== Custom Push (Any Game / Script)
+1. Create a **Post myself** key and define up to **20 custom fields** (number or text, with optional units and charts).
+2. Send JSON updates to the Push Ingest API below from your server script or panel.
+:::
+
+:::details Minecraft plugin config (`config/aserith-metrics.toml`)
+
+Place the JAR from [apps.aserith.com](https://apps.aserith.com) into your server's `plugins/` or `mods/` folder (or run `java -jar aserith-minecraft-metrics-vanilla-<version>.jar <server-root> <port>` for Vanilla), start the server once to generate the config, then paste your key:
 
 ```toml
 enabled = true
 interval_seconds = 15
 heartbeat = true
 api_keys = ["<mtr_token>"]
-base_url = "{{API_BASE_URL}}"
-# Omit metric_allowlist to use the curated 18-metric default, or customize:
+base_url = "https://api.aserith.com"
+# Omit metric_allowlist for the default 18 metrics, or customize:
 # metric_allowlist = ["minecraft.tick.observed_tps", "minecraft.players.*", "jvm.heap.*"]
 ```
 
-## Push Ingest API
+:::
 
-> **Base URL:** `{{API_BASE_URL}}` · **Endpoint:** `POST /api/v1/monitor/ingest` · **Rate limit:** 1/15s Free or 1/10s Paid per key (5/window per server) · **Max body:** `32 KB`
+:::details Developer reference: Push Ingest API
+
+**Endpoint:** `POST https://api.aserith.com/api/v1/monitor/ingest`
+**Limits:** Up to 5 active keys and 50 custom metrics per server. Rate limit: 1 push per 15s per key (Free) or 1 per 10s (Paid), max 5 pushes per window per server, 32 KB max body. Raw samples keep for 48 hours and then roll up into 15-minute buckets.
 
 | Header | Required | Description |
 |---|---|---|
 | `Authorization` | Yes | `Bearer <mtr_token>` |
-| `Content-Type` | Yes | Starts with `application/json` |
-| `Idempotency-Key` | No | `1-128` chars (`A-Za-z0-9-_.:`), cached 24 hours. Matching retries return `204`; payload mismatches return `409` |
-
-Send a JSON object with `metrics` (`number` fields require finite JSON numbers; `text` fields take non-empty strings up to 512 chars on manual keys or 128 chars on plugin keys), `heartbeat: true`, or both:
+| `Content-Type` | Yes | `application/json` |
+| `Idempotency-Key` | No | `1-128` chars (`A-Za-z0-9-_.:`), cached 24 hours |
 
 ```bash
-curl -X POST "{{API_BASE_URL}}/api/v1/monitor/ingest" \
+curl -X POST "https://api.aserith.com/api/v1/monitor/ingest" \
   -H "Authorization: Bearer <mtr_token>" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: push-1732880000" \
@@ -73,16 +78,11 @@ curl -X POST "{{API_BASE_URL}}/api/v1/monitor/ingest" \
 
 | Status | Meaning |
 |---|---|
-| `204 No Content` | Accepted or matching `Idempotency-Key` replay |
-| `400 Bad Request` | Malformed JSON, unknown field on manual key, invalid value type, or bad `Idempotency-Key` |
-| `404 Not Found` | Missing, malformed, or revoked key |
-| `409 Conflict` | Monitor is paused, or `Idempotency-Key` reused with a different payload |
+| `204 No Content` | Accepted (or matching idempotent replay) |
+| `400 Bad Request` | Invalid JSON, unknown manual field, or bad value type |
+| `404 Not Found` | Missing, invalid, or revoked key |
+| `409 Conflict` | Monitor is paused, or `Idempotency-Key` reused with a different body |
 | `413 Payload Too Large` | Body exceeds `32 KB` |
-| `429 Too Many Requests` | Exceeded per-key or per-server push window (`Retry-After: 15` Free or `10` Paid), or repeated invalid-key probes |
+| `429 Too Many Requests` | Rate limit exceeded (`Retry-After: 15` Free / `10` Paid) |
 
-## Discord Embeds, Alerts & History
-
-- **Status & Alert Channels:** Pick a status channel for one auto-updating Discord embed (leave empty for dashboard-only), plus an optional alert channel for notifications.
-- **Embed Image:** Attach a 24-hour chart for any numeric metric (`players`, `maxPlayers`, `latency`, or numeric `custom.*`) or, for **Minecraft Java** and **Bedrock**, a rendered server MOTD banner with colors, player count, and server icon.
-- **Offline Grace & Rules:** Probes wait `offlineAfterSeconds` (`60s-24h`, at least `2x` interval) before marking offline. Set up to **20** per-metric alert rules (`change`, `gte`, `lte`) plus player low/high and down/recovery alerts.
-- **Live Analytics:** Monitor details pages plot all numeric metrics with `Auto` (up to 30 days), custom ranges (5 minutes to 400 days, max 2,000 samples), and 30-second live refresh. Retention follows your server's plan in [Pricing and Limits](/docs/reference/pricing).
+:::

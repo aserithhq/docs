@@ -2,29 +2,33 @@
 
 ## Risk Calculator & Trade Journal (`Risk` Tab)
 
-- **Formulas:**
-  $$\text{Risk (\$)} = \text{Balance} \times \frac{\text{Risk \%}}{100}, \quad \text{Units} = \frac{\text{Risk (\$)}}{|\text{Entry} - \text{Stop}|}$$
-  $$\text{Notional} = \text{Units} \times \text{Entry}, \quad \text{Eff. Leverage} = \frac{\text{Notional}}{\text{Balance}}, \quad \text{R:R} = \frac{|\text{Target} - \text{Entry}|}{|\text{Entry} - \text{Stop}|}$$
-- **Direction Validation:** `LONG` requires `Stop < Entry < Target`; `SHORT` requires `Target < Entry < Stop`. Invalid targets are rejected in both the Risk Calculator and Eiryn Trade Audit.
-- **Trade Journal:** Saved in `localStorage`; plots `ENTRY`, `SL`, and `TP` on **AI View** and auto-marks `TP_HIT` or `SL_HIT` on live ticks.
+Size your position in seconds by entering your account balance, risk percentage, Entry, Stop, and Target:
+
+- **Automatic validation:** Long setups require `Stop < Entry < Target`; Short setups require `Target < Entry < Stop`. Invalid setups are caught before you log or audit them.
+- **Live chart tracking:** Logged trades are saved in your browser, plotted on **AI View** (`ENTRY`, `SL`, `TP`), and automatically marked when price hits your target or stop.
+
+:::details Risk Calculator formulas
+
+$$\text{Risk (\$)} = \text{Balance} \times \frac{\text{Risk \%}}{100}, \quad \text{Units} = \frac{\text{Risk (\$)}}{|\text{Entry} - \text{Stop}|}$$
+$$\text{Notional} = \text{Units} \times \text{Entry}, \quad \text{Effective Leverage} = \frac{\text{Notional}}{\text{Balance}}, \quad \text{R:R} = \frac{|\text{Target} - \text{Entry}|}{|\text{Entry} - \text{Stop}|}$$
+
+:::
 
 ---
 
-## Background Market Workers & Perps (`Perps` Tab)
+## Perpetuals & Whale Flow (`Perps` Tab)
 
-- **`FinancePriceWorker` (cluster-leased):** Polls CoinXview (`20s`, `180s` RAM TTL), DEX Screener (`5s`, `45s` TTL), Yahoo equities (`20s`, `60s` TTL), and macro (`5m`), overlaid with live WebSocket ticks (`hl_ws`, `bin_spot_ws`).
-- **`DerivativesStreamWorker`:** Streams Hyperliquid trades/L2 and Binance/Bybit/OKX liquidations, polls perp funding/OI (`10s–15s`), DeFiLlama flows (`5m`), and runs a 15m candle technical scanner (`60s`).
-- **15m Whale Divergence (`FinanceMarketCache`):**
-  - `NetDelta = BuyUsd15m - SellUsd15m`
-  - **Absorption:** `15m move <= -0.5%` and `NetDelta >= +$100,000`
-  - **Distribution:** `15m move >= +0.5%` and `NetDelta <= -$100,000`
+Track live derivatives positioning across Hyperliquid, Binance, Bybit, and OKX:
+
+- **Funding & Open Interest:** Live 8-hour and annualized funding rates alongside Open Interest shifts and DeFi protocol flows.
+- **Whale divergence signals (15-minute window):**
+  - **Absorption:** Price drops `0.5%` or more while whales net-buy `$100,000+`.
+  - **Distribution:** Price rises `0.5%` or more while whales net-sell `$100,000+`.
 
 ---
 
-## Movers, WYIM Anomalies & Watchlists (`Movers` & `Watch`)
+## Movers, Sudden Moves & Watchlists (`Movers` & `Watch`)
 
-- **CoinXview Movers:** Top 5 24h Gainers, Losers, and Volume Leaders (`Volume24h >= $100,000`).
-- **15m WYIM Outliers:** For coins with `Volume24h >= $5,000,000` and `HasActiveViewers == true`:
-  $$\text{Move}_{15\text{m}}\% = \frac{P_{\text{now}} - P_{\text{baseline}}}{P_{\text{baseline}}} \times 100, \quad |\text{Move}_{15\text{m}}\%| \ge 3.5\%$$
-  Triggers Eiryn to explain the move using the last 10 wire headlines + perp funding (`15m` cooldown per symbol).
-- **Custom Watchlists:** Per-user caps (`5` DEX tokens, `5` equities; `50` / `25` global) with per-user ownership so users cannot overwrite or delete each other's watches.
+- **Top Movers:** Top 5 24-hour gainers, losers, and volume leaders (filtered to coins with at least `$100,000` in daily volume).
+- **Why Is It Moving (WYIM):** When a liquid coin (`$5M+` daily volume) moves `3.5%` or more within 15 minutes while you're viewing the terminal, Eiryn automatically checks recent headlines and funding to explain the move.
+- **Personal Watchlists:** Track up to 5 custom DEX tokens and 5 custom stocks per user without affecting anyone else's watchlist.

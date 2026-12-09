@@ -1,5 +1,72 @@
 [
   {
+    "version": "4.4.0",
+    "major": 4,
+    "minor": 4,
+    "patch": 0,
+    "prerelease": null,
+    "released_at": "2026-12-09",
+    "summary": "Member Verification & Anti-Alt Gate, Community Suggestions & Public Roadmap, Public Site Builder, Server Media Library, AutoMod presets & simulator, Finance Trade Logs, and Discord interaction safety fixes.",
+    "changes": [
+      {
+        "type": "feat",
+        "scope": "moderation",
+        "text": "Member Verification & Anti-Alt Gate (100% free)",
+        "desc": "Added Member Verification with static join filters, 8 challenge modes including Adaptive Step-Up, Image Captcha, and Web Anti-Alt Gate, Shared Wi-Fi safe marking, opt-in Shared Raid Network, a one-click Setup Wizard, and real-time Discord and dashboard review queues.",
+        "timestamp": "2026-12-09T00:00:00Z"
+      },
+      {
+        "type": "feat",
+        "scope": "community",
+        "text": "Community Suggestions Boards & Public Kanban Roadmap (100% free)",
+        "desc": "Added up to 10 suggestion boards per server with Discord button voting, role vote weights, anti-brigading gates, pre-approval queues, optional anonymous posting, auto-threads, duplicate detection with vote merging, Coin/XP rewards, and a public Kanban Roadmap page.",
+        "timestamp": "2026-12-09T00:00:00Z"
+      },
+      {
+        "type": "feat",
+        "scope": "public-pages",
+        "text": "Public Site Builder & standalone server pages",
+        "desc": "Added a visual block-based Public Site Builder with theme presets, scoped custom CSS, multi-page navigation, AI layout drafting, and standalone /s/{slug} server pages.",
+        "timestamp": "2026-12-09T00:00:00Z"
+      },
+      {
+        "type": "feat",
+        "scope": "dashboard",
+        "text": "Server Media Library & Storage",
+        "desc": "Added a Server Storage library and reusable media picker across Canvas Studio, Forms, Onboarding, Game Server Monitors, and Public Site Builder, with per-plan R2 upload limits and external links.",
+        "timestamp": "2026-12-09T00:00:00Z"
+      },
+      {
+        "type": "feat",
+        "scope": "moderation",
+        "text": "AutoMod Defense Presets & inline simulator",
+        "desc": "Added one-click AutoMod defense posture presets and a live message simulator to test filter rules before applying them.",
+        "timestamp": "2026-12-09T00:00:00Z"
+      },
+      {
+        "type": "feat",
+        "scope": "finance",
+        "text": "Finance Trade Logs",
+        "desc": "Added trade log tracking alongside stream and price evaluation improvements in the Finance terminal.",
+        "timestamp": "2026-12-09T00:00:00Z"
+      },
+      {
+        "type": "fix",
+        "scope": "discord",
+        "text": "Discord interaction and component safety limits",
+        "desc": "Enforced Discord length and component limits across commands, panels, buttons, embeds, and modals so oversized server-configured text no longer causes silent interaction failures.",
+        "timestamp": "2026-12-09T00:00:00Z"
+      },
+      {
+        "type": "fix",
+        "scope": "public-pages",
+        "text": "Public page guest access and media embeds",
+        "desc": "Fixed guest viewing and sign-in prompts on public server pages, monitors, and leaderboards, and improved YouTube and Spotify embed URL handling.",
+        "timestamp": "2026-12-09T00:00:00Z"
+      }
+    ]
+  },
+  {
     "version": "4.3.2",
     "major": 4,
     "minor": 3,
@@ -311,7 +378,7 @@
         "type": "change",
         "scope": "dashboard",
         "text": "Auto-scale Game Server Monitor metric units and link Aserith Apps portal",
-        "desc": "Game Server Monitor charts and stat tiles now scale bytes and duration units automatically with faster downsampled rendering, and Aserith plugin setup links to app.aserith.com by default.",
+        "desc": "Game Server Monitor charts and stat tiles now scale bytes and duration units automatically with faster downsampled rendering, and Aserith plugin setup links to apps.aserith.com by default.",
         "timestamp": "2026-11-30T10:15:00Z"
       },
       {

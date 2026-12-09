@@ -37,3 +37,11 @@ Subscribers can sponsor servers using their plan's server share slots:
 - **What Follows Which Plan:** Server limits (e.g. counters, voice rooms, role menus, shop items, analytics retention, and more) follow the plan shared to the server. Your personal AI allowance follows your own plan, while background server AI features (e.g. AI music autoplay and scheduled digest summaries) use the server's allowance (see [Usage Limits & Fair Use](/docs/ai/limits)).
 
 Prices, tiers, and every limit are listed in [Pricing and Limits](/docs/reference/pricing).
+
+## Server Media Storage & Downgrades
+
+Servers get an uploaded-image storage allowance based on their active plan (10 MB Free, 15 MB Basic, 20 MB Master, 30 MB Aristocrat, 50 MB Luminary by default; saved external `https://` links use 0 MB).
+
+- **Free trials:** Servers sponsored by a free trial keep the **Free** tier storage cap so trials cannot be used to stockpile permanent file hosting.
+- **When a server downgrades:** Existing uploaded images continue to work, and new uploads are paused while usage is above the current tier limit.
+- **1-month auto-prune:** If a server stays over its storage limit for **30 days** without re-subscribing, upgrading, or deleting old uploads, Aserith automatically removes the oldest uploaded files until the server is back within its limit. Saved external links are never pruned.

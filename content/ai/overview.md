@@ -12,7 +12,7 @@ Aserith's AI character, **Eiryn**, answers questions, summarizes channels, triag
 | **Support AI** | Triages private Support Desk threads from knowledge and escalates to staff | Private ticket threads | Configurable (*Admins*, *Members*) ([details](/docs/server/support/triage)) |
 | **Automation** | Drafts event-condition-action workflow rules for review | [`/automate`](/docs/reference/commands) (`draft`), `/dashboard/<id>/chat` | Admins only (always) ([workflows](/docs/server/engagement/automation)) |
 | **Server Setup** | Plans channel and role changes for admin approval | [`/setup`](/docs/reference/commands), `/dashboard/<id>/chat` | Admins only (always) |
-| **Form Helper** | Drafts multi-page forms, `showIf` branching, and Decor themes inside Forms | `/dashboard/<id>/forms` | Admins only (always; requires Forms module) |
+| **Form Helper** | Drafts multi-page forms, conditional logic, and custom themes inside Forms | `/dashboard/<id>/forms` | Admins only (always; requires Forms permission) |
 | **Docs Help** | Answers documentation questions and highlights dashboard controls | `/docs` assistant (Ask Eiryn) | Everyone (guests included) |
 
 ## Models & Automatic Routing
@@ -20,7 +20,7 @@ Aserith's AI character, **Eiryn**, answers questions, summarizes channels, triag
 Pick a model alias next to the send button, or leave it on **Auto**:
 
 - **Auto Routing:** Matches model strength to the task within your plan. Harder tasks (*Server Setup*, *Automation*, *Form Helper*) receive stronger models; quick chat uses lighter ones.
-- **Automatic Failover:** If a model degrades or fails before streaming tokens, Aserith fails over cleanly to another healthy model.
+- **Automatic Failover:** If a model slows down or has an outage, Aserith switches cleanly to another healthy model automatically.
 - **Aliases Only:** Underlying model and provider names stay private. Allowances and limits are listed in [Pricing and Limits](/docs/reference/pricing).
 
 ## Custom AI Characters
@@ -35,11 +35,11 @@ Customize Eiryn's tone without altering safety rules, tools, or permissions:
 
 Manage per-feature tool categories in **Dashboard → AI Tools** (`/dashboard/<id>/ai-tools`) and your personal settings (`/me/settings` or [`/account`](/docs/reference/commands)):
 
-- **How Toggles Work:** Core tools (server info, readable channels/forums, knowledge, drafting, moderator handoff) stay locked on. Optional categories follow who owns them:
-  - **Shared (User + Server, stricter OFF wins):** `web_search` (SearXNG public web search with live expandable search activity and cited source chips), `url_reader` (opens public links; when `web_search` is on and `url_reader` is off, opens only exact URLs found by `search_web`), `github` (public repo search, files, issues, PRs), `youtube` (public video metadata only), and `activity_stats` (aggregate server counts up to 93 days).
-  - **User Only:** `personal_tools` (manage your own [DM reminders](/docs/personal/reminders) and [Together plans](/docs/together/plans) in interactive chat). Servers cannot disable this for you.
-  - **Server Only:** `support_close` (lets Support AI close resolved tickets when confirmed by the member).
-- **Privacy & Caps:** Public web page reads cap at **4 pages** and **20,000 characters** across up to **5 HTTPS redirects** with public DNS checks (private IPs blocked). External hosts receive only the query or URL, never user/server IDs or chat history. Public research is **never enabled** for guests, Server Knowledge, Support Desk, or scheduled runs.
+- **How Toggles Work:** Core tools (server info, readable channels/forums, knowledge, drafting, staff handoff) stay on. Optional tools follow who owns them:
+  - **Shared (User + Server, stricter OFF wins):** **Web Search** (public web search with cited source links), **Link Reader** (opens public web pages; when off, Eiryn can only open links returned by Web Search), **GitHub** (public repos, files, issues, and PRs), **YouTube** (public video details), and **Activity Stats** (aggregate server stats up to 93 days).
+  - **User Only:** **Personal Tools** (manage your own [DM reminders](/docs/personal/reminders) and [Together plans](/docs/together/plans) in chat). Servers cannot turn this off for you.
+  - **Server Only:** **Support Auto-Close** (lets Support AI close resolved tickets once the member confirms).
+- **Privacy & Safety Caps:** Public web reads are limited to **4 pages** and **20,000 characters** on public sites only (private/internal addresses are blocked). External websites never receive your user ID, server ID, or chat history. Public web search is **never enabled** for guests, Server Knowledge, Support Desk, or scheduled reports.
 
 ## What Eiryn Can Read & Pictures
 
