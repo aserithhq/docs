@@ -1872,6 +1872,23 @@
       ]
     },
     {
+      "key": "public.servers",
+      "title": "Discord Server Directory",
+      "section": "public",
+      "route": "/servers",
+      "staticPath": "/servers",
+      "requiresSignIn": false,
+      "requiresManageServer": false,
+      "summary": "Public Discord communities powered by Aserith.",
+      "keywords": [
+        "servers",
+        "directory",
+        "public",
+        "communities",
+        "leaderboards"
+      ]
+    },
+    {
       "key": "public.premium",
       "title": "Premium & Plans",
       "section": "public",
