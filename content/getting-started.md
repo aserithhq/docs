@@ -1,3 +1,7 @@
+---
+description: "Add Aserith (formerly ChilledChino) to your Discord server or personal account in 2 minutes, configure panels, and enable Eiryn AI."
+---
+
 # Getting Started
 
 ## 1. Choose How to Add Aserith

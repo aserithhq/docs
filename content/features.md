@@ -1,3 +1,7 @@
+---
+description: "Complete Aserith feature list: Eiryn AI, Server Knowledge, Support Desk, AutoMod, Music, Web DJ, Canvas Studio, Forms, and Aserith Finance."
+---
+
 # Master Feature List
 
 Every live feature in Aserith. Highlights: [Top Features](/docs/top-features) · Dynamic lists and caps: [Commands](/docs/reference/commands) · [Permissions](/docs/reference/permissions) · [Pricing](/docs/reference/pricing).

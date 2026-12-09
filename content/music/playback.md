@@ -1,3 +1,7 @@
+---
+description: "Play music in Discord with Aserith Player: Spotify playlists up to 1,000 tracks, instant search autocomplete, SoundCloud fallback, and Web DJ."
+---
+
 # Playing Music in Discord
 
 **Aserith Player** plays tracks from text searches, Spotify tracks/albums/playlists/artists (up to **1,000 tracks** per queue), and direct audio links, with automatic SoundCloud fallback when a primary stream is unavailable.

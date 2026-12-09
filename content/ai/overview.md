@@ -1,3 +1,7 @@
+---
+description: "How Eiryn AI works in Discord and web chat: 8 AI modes, Server Knowledge, Catch Up, Support AI triage, Automation drafting, and custom characters."
+---
+
 # AI Chat & Modes
 
 Aserith's AI character, **Eiryn**, answers questions, summarizes channels, triages support tickets, drafts workflows and forms, and plans server changes using only data the server and asker may access. Eiryn **never modifies a server by itself**.

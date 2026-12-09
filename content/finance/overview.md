@@ -1,3 +1,7 @@
+---
+description: "Aserith Finance: free real-time crypto, equities, and macro trading terminal with Hyperliquid L2 order book, quant charts, news wire, and Eiryn AI."
+---
+
 # Aserith Finance Overview
 
 Aserith Finance (`/finance`) is a live macro, crypto, equities, and derivatives terminal paired with Discord alerts and **Eiryn**, a code-grounded market analyst.

@@ -1,3 +1,7 @@
+---
+description: "Official Aserith (formerly ChilledChino) documentation: AI Discord bot, Support Desk, AutoMod, Music, Finance terminal, and personal utilities."
+---
+
 # Aserith
 
 Aserith (formerly ChilledChino) is a Discord bot and web workspace with **Eiryn** as its AI character.

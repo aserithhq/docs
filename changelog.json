@@ -63,6 +63,13 @@
         "text": "Public page guest access and media embeds",
         "desc": "Fixed guest viewing and sign-in prompts on public server pages, monitors, and leaderboards, and improved YouTube and Spotify embed URL handling.",
         "timestamp": "2026-12-09T00:00:00Z"
+      },
+      {
+        "type": "feat",
+        "scope": "music",
+        "text": "Public Server Directory, Explore previews & playlist quick-add",
+        "desc": "Added the public /servers directory, interactive feature previews in /explore, and faster track-to-playlist syncing in Web DJ.",
+        "timestamp": "2026-12-09T03:00:00Z"
       }
     ]
   },

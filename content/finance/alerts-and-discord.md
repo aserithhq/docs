@@ -11,7 +11,7 @@ Run `/finance alerts` in any server or DM to create, pause, edit, or delete aler
 :::
 
 :::discord Price Alert Reached: BTC
-**BTC** crossed above **$100,000** (`$100,142.50`) · Triggered just now.
+**BTC** crossed above **\$100,000** (`$100,142.50`) · Triggered just now.
 :::
 
 ### Alert Types
