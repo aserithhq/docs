@@ -161,6 +161,28 @@
       ]
     },
     {
+      "key": "server.verification",
+      "title": "Member Verification & Anti-Alt Gate",
+      "section": "server",
+      "route": "/dashboard/<server-id>/verification",
+      "serverTarget": "verification",
+      "segment": "verification",
+      "requiresSignIn": true,
+      "requiresManageServer": true,
+      "summary": "Configure member verification, permission setup wizard, static join rules, raid surge, adaptive step-up, web anti-alt detection, real-time review queue, and household allowlists.",
+      "keywords": [
+        "verification",
+        "verify",
+        "anti-alt",
+        "captcha",
+        "raid",
+        "quarantine",
+        "fingerprint",
+        "shared wifi",
+        "turnstile"
+      ]
+    },
+    {
       "key": "server.automod",
       "title": "AutoMod",
       "section": "server",
@@ -418,6 +440,24 @@
       ]
     },
     {
+      "key": "server.public-page-builder",
+      "title": "Public Site Builder",
+      "section": "server",
+      "route": "/dashboard/<server-id>/public-page/builder",
+      "serverTarget": "public-page-builder",
+      "segment": "public-page/builder",
+      "requiresSignIn": true,
+      "requiresManageServer": true,
+      "summary": "Customize your public server site pages, themes, Markdown blocks, and scoped CSS.",
+      "keywords": [
+        "site builder",
+        "public page",
+        "theme",
+        "markdown",
+        "css"
+      ]
+    },
+    {
       "key": "server.public-feature-pages",
       "title": "Public Feature Pages",
       "section": "server",
@@ -432,6 +472,26 @@
         "public",
         "leaderboard",
         "monitors"
+      ]
+    },
+    {
+      "key": "server.storage",
+      "title": "Server Storage",
+      "section": "server",
+      "route": "/dashboard/<server-id>/storage",
+      "serverTarget": "storage",
+      "segment": "storage",
+      "requiresSignIn": true,
+      "requiresManageServer": true,
+      "summary": "Upload server images to R2, save reusable external image or GIF links, inspect file metadata, and monitor storage quota.",
+      "keywords": [
+        "storage",
+        "media",
+        "upload",
+        "images",
+        "links",
+        "quota",
+        "r2"
       ]
     },
     {
@@ -579,6 +639,93 @@
         "staff applications",
         "surveys",
         "apply"
+      ]
+    },
+    {
+      "key": "server.suggestions",
+      "title": "Community Suggestions & Roadmap",
+      "section": "server",
+      "route": "/dashboard/<server-id>/suggestions",
+      "serverTarget": "suggestions",
+      "segment": "suggestions",
+      "requiresSignIn": true,
+      "requiresManageServer": true,
+      "summary": "Create suggestion boards, triage community ideas, configure role vote weights, duplicate detection, rewards, and publish a public Kanban roadmap.",
+      "keywords": [
+        "suggestions",
+        "roadmap",
+        "kanban",
+        "upvote",
+        "feedback",
+        "ideas",
+        "duplicate"
+      ]
+    },
+    {
+      "key": "server.suggestion-board-triage",
+      "title": "Suggestions · Triage & Roadmap",
+      "section": "server",
+      "route": "/dashboard/<server-id>/suggestions/<suggestion-board-id>",
+      "serverTarget": "suggestion-board-triage",
+      "segment": "suggestions",
+      "resource": "suggestion-board",
+      "requiresSignIn": true,
+      "requiresManageServer": true,
+      "summary": "Review community suggestions, update statuses, merge duplicates, and switch to Kanban Roadmap view.",
+      "keywords": [
+        "Triage & Roadmap",
+        "triage"
+      ]
+    },
+    {
+      "key": "server.suggestion-board-settings",
+      "title": "Suggestions · Settings",
+      "section": "server",
+      "route": "/dashboard/<server-id>/suggestions/<suggestion-board-id>?tab=settings",
+      "serverTarget": "suggestion-board-settings",
+      "segment": "suggestions",
+      "tab": "settings",
+      "resource": "suggestion-board",
+      "requiresSignIn": true,
+      "requiresManageServer": true,
+      "summary": "Configure the selected board name, Discord channels, behavior toggles, and public roadmap visibility.",
+      "keywords": [
+        "Settings",
+        "settings"
+      ]
+    },
+    {
+      "key": "server.suggestion-board-voting",
+      "title": "Suggestions · Voting & Weights",
+      "section": "server",
+      "route": "/dashboard/<server-id>/suggestions/<suggestion-board-id>?tab=voting",
+      "serverTarget": "suggestion-board-voting",
+      "segment": "suggestions",
+      "tab": "voting",
+      "resource": "suggestion-board",
+      "requiresSignIn": true,
+      "requiresManageServer": true,
+      "summary": "Configure vote weights per role, downvote behavior, and voting restrictions for the selected board.",
+      "keywords": [
+        "Voting & Weights",
+        "voting"
+      ]
+    },
+    {
+      "key": "server.suggestion-board-rewards",
+      "title": "Suggestions · Duplicates & Rewards",
+      "section": "server",
+      "route": "/dashboard/<server-id>/suggestions/<suggestion-board-id>?tab=rewards",
+      "serverTarget": "suggestion-board-rewards",
+      "segment": "suggestions",
+      "tab": "rewards",
+      "resource": "suggestion-board",
+      "requiresSignIn": true,
+      "requiresManageServer": true,
+      "summary": "Configure duplicate detection, XP or economy rewards, and test similarity scoring.",
+      "keywords": [
+        "Duplicates & Rewards",
+        "rewards"
       ]
     },
     {
@@ -1374,6 +1521,86 @@
       ]
     },
     {
+      "key": "server.verification-static",
+      "title": "verification · Static Rules & Surge",
+      "section": "server",
+      "route": "/dashboard/<server-id>/verification?tab=static",
+      "serverTarget": "verification-static",
+      "segment": "verification",
+      "tab": "static",
+      "requiresSignIn": true,
+      "requiresManageServer": true,
+      "summary": "Configure account age, default avatar, username pattern filters, unverified timeout, and Raid Surge protection.",
+      "keywords": [
+        "Static Rules & Surge",
+        "static"
+      ]
+    },
+    {
+      "key": "server.verification-challenge",
+      "title": "verification · Challenge & Adaptive",
+      "section": "server",
+      "route": "/dashboard/<server-id>/verification?tab=challenge",
+      "serverTarget": "verification-challenge",
+      "segment": "verification",
+      "tab": "challenge",
+      "requiresSignIn": true,
+      "requiresManageServer": true,
+      "summary": "Choose the verification challenge mode (Button, Rules, Math, Secret Phrase, Image Captcha, Web Gate, Manual Approval, or Adaptive Step-Up).",
+      "keywords": [
+        "Challenge & Adaptive",
+        "challenge"
+      ]
+    },
+    {
+      "key": "server.verification-antialt",
+      "title": "verification · Web & Anti-Alt",
+      "section": "server",
+      "route": "/dashboard/<server-id>/verification?tab=antialt",
+      "serverTarget": "verification-antialt",
+      "segment": "verification",
+      "tab": "antialt",
+      "requiresSignIn": true,
+      "requiresManageServer": true,
+      "summary": "Configure Turnstile, Discord OAuth, hashed device/network checks, VPN/Tor/datacenter policies, and Shared Raid Network.",
+      "keywords": [
+        "Web & Anti-Alt",
+        "antialt"
+      ]
+    },
+    {
+      "key": "server.verification-queue",
+      "title": "verification · Review Queue",
+      "section": "server",
+      "route": "/dashboard/<server-id>/verification?tab=queue",
+      "serverTarget": "verification-queue",
+      "segment": "verification",
+      "tab": "queue",
+      "requiresSignIn": true,
+      "requiresManageServer": true,
+      "summary": "Review held verification sessions in real time, approve or allow shared household pairs, or remove confirmed alts.",
+      "keywords": [
+        "Review Queue",
+        "queue"
+      ]
+    },
+    {
+      "key": "server.verification-allowlist",
+      "title": "verification · Allowlist & Privacy",
+      "section": "server",
+      "route": "/dashboard/<server-id>/verification?tab=allowlist",
+      "serverTarget": "verification-allowlist",
+      "segment": "verification",
+      "tab": "allowlist",
+      "requiresSignIn": true,
+      "requiresManageServer": true,
+      "summary": "Manage bypass users and shared household pairs, configure hash retention days, or purge stored hashes.",
+      "keywords": [
+        "Allowlist & Privacy",
+        "allowlist"
+      ]
+    },
+    {
       "key": "workspace.servers",
       "title": "Your Servers",
       "section": "personal",
@@ -1895,6 +2122,20 @@
       ]
     },
     {
+      "key": "public.server.page",
+      "title": "Server Custom Page",
+      "route": "/s/<server>/<page>",
+      "summary": "View a custom internal page on a Discord server’s public site.",
+      "section": "public",
+      "requiresSignIn": false,
+      "requiresManageServer": false,
+      "keywords": [
+        "server",
+        "custom",
+        "page"
+      ]
+    },
+    {
       "key": "public.server.leaderboard",
       "title": "Public XP Leaderboard",
       "route": "/s/<server>/leaderboard",
@@ -2200,6 +2441,51 @@
         "server",
         "giveaway",
         "details"
+      ]
+    },
+    {
+      "key": "public.verify",
+      "title": "Server Verification",
+      "route": "/verify",
+      "summary": "Complete member verification for a Discord server via a signed link.",
+      "staticPath": "/verify",
+      "section": "public",
+      "requiresSignIn": false,
+      "requiresManageServer": false,
+      "keywords": [
+        "server",
+        "verification"
+      ]
+    },
+    {
+      "key": "public.verify.guild",
+      "title": "Server Verification (Sign-In)",
+      "route": "/verify/<server-id>",
+      "summary": "Complete member verification for a specific Discord server.",
+      "staticPath": "/verify",
+      "section": "public",
+      "requiresSignIn": false,
+      "requiresManageServer": false,
+      "keywords": [
+        "server",
+        "verification",
+        "(sign-in)"
+      ]
+    },
+    {
+      "key": "public.server.suggestions",
+      "title": "Public Suggestions & Roadmap",
+      "route": "/s/<slug>/suggestions",
+      "summary": "Browse, vote on, and submit ideas on a server public roadmap.",
+      "staticPath": "/explore",
+      "section": "public",
+      "requiresSignIn": false,
+      "requiresManageServer": false,
+      "keywords": [
+        "public",
+        "suggestions",
+        "&",
+        "roadmap"
       ]
     },
     {
