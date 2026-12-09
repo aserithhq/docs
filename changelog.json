@@ -70,6 +70,13 @@
         "text": "Public Server Directory, Explore previews & playlist quick-add",
         "desc": "Added the public /servers directory, interactive feature previews in /explore, and faster track-to-playlist syncing in Web DJ.",
         "timestamp": "2026-12-09T03:00:00Z"
+      },
+      {
+        "type": "feat",
+        "scope": "ai",
+        "text": "Stock image search & attribution in AI Form and Site Builders",
+        "desc": "Added curated stock photo search with automatic photographer credit badges across AI-drafted forms and public server pages.",
+        "timestamp": "2026-12-09T05:55:00Z"
       }
     ]
   },
