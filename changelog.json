@@ -12,7 +12,7 @@
         "type": "change",
         "scope": "bot",
         "text": "Aserith Arcade preview improvements",
-        "desc": "Signal and Sync Test preview matches support up to eight players with numbered seats. Brief disconnects reserve your seat and both games use server deadlines. Preview results no longer display simulated coin awards.",
+        "desc": "Signal and Sync Test preview matches support up to eight players. Accepted moves are saved before confirmation, and a brief server restart pauses matches so players in the same Discord Activity can reconnect. Preview results no longer display simulated coin awards.",
         "timestamp": "2026-12-10T08:05:29Z"
       },
       {
