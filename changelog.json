@@ -9,6 +9,13 @@
     "summary": "Member Verification & Anti-Alt Gate, Community Suggestions & Public Roadmap, Public Site Builder, Server Media Library, AutoMod presets & simulator, Finance Trade Logs, and Discord interaction safety fixes.",
     "changes": [
       {
+        "type": "change",
+        "scope": "bot",
+        "text": "Aserith Arcade preview improvements",
+        "desc": "Signal and Sync Test preview matches support up to eight players with numbered seats. Brief disconnects reserve your seat and both games use server deadlines. Preview results no longer display simulated coin awards.",
+        "timestamp": "2026-12-10T08:05:29Z"
+      },
+      {
         "type": "feat",
         "scope": "moderation",
         "text": "Member Verification & Anti-Alt Gate (100% free)",
