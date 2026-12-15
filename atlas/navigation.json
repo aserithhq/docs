@@ -68,6 +68,22 @@
           "url": "/docs/hosting/self-hosting"
         }
       ]
+    },
+    {
+      "type": "folder",
+      "name": "Legal",
+      "children": [
+        {
+          "type": "page",
+          "name": "Privacy Policy",
+          "url": "/docs/legal/privacy"
+        },
+        {
+          "type": "page",
+          "name": "Terms of Service",
+          "url": "/docs/legal/terms"
+        }
+      ]
     }
   ]
 }

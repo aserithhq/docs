@@ -58,7 +58,7 @@ If you use `compose.yml` behind an existing proxy (Nginx, Traefik, or Cloudflare
 | `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION` | S3-compatible object storage endpoint and bucket |
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Bucket credentials |
 | `S3_PATH_STYLE` | Set `true` for R2 / MinIO path-style URLs |
-| `S3_PUBLIC_URL` | Public CDN/asset base URL if serving assets publicly |
+| `S3_PUBLIC_URL` | Optional public CDN/asset base URL for `public`-visibility assets. When set, Atlas serves public assets directly via this URL; if unset or unreachable, Atlas automatically falls back to streaming them privately through the API (`?private=1`). |
 | `ASSET_SIGNING_KEY` | Random hex secret used to sign private asset URLs |
 
 :::
