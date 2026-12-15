@@ -1,10 +1,19 @@
 # Atlas Documentation
 
-Atlas is an open-source, versioned worldbuilding, narrative chronology, and lore engine.
+Atlas is an open-source worldbuilding, chronology, and lore engine. It helps story writers keep track of what is true in a world, what characters believe, and when the audience finds out.
 
-## Highlights
+:::cards
+- [Getting Started](/docs/writers/getting-started) Sign in, set up a workspace, and stage your first canon edit.
+- [Story Example](/docs/writers/story-example) Follow a full short-story walkthrough from entities to canon approval.
+- [Lore Model](/docs/writers/lore-model) How entities, facts, beliefs, and revelations fit together.
+- [Editorial Flow](/docs/writers/editorial-flow) How drafts, change sets, and canon review keep history safe.
+- [Self-Hosting](/docs/hosting/self-hosting) Run Atlas on your own server with Docker Compose.
+:::
 
-- **Canon Governance:** Stage ideas as proposals or working directions, attach source evidence, and promote to locked canon through review.
-- **9 Record Kinds:** Entities, facts, relationships, events, stories, beats, questions, beliefs, and audience revelations.
-- **Nonlinear Chronology:** Decouple story beat presentation order (flashbacks, flash-forwards) from historical event order.
-- **Remote MCP + OAuth 2.1:** Connect Claude, Cursor, ChatGPT, or Antigravity with workspace-scoped OAuth permissions.
+## How Atlas is organized
+
+Most lore tools mix finished canon with rough notes, character rumors, and story outlines. Atlas keeps them separate so a twist or a draft never accidentally overwrites what the world actually is:
+
+1. **Canon vs. Drafts:** Approved canon is read-only. Every edit happens inside a draft change set and only becomes canon after review.
+2. **History vs. Story Order:** Historical events live on a timeline graph. Story beats have their own presentation order, so flashbacks and non-linear chapters do not break the timeline.
+3. **Truth vs. Belief:** A fact says what is true. A belief says what a character thinks is true. A revelation says when the reader learns about it.

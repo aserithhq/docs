@@ -7,24 +7,67 @@
       "url": "/docs"
     },
     {
-      "type": "page",
-      "name": "Getting Started",
-      "url": "/docs/getting-started"
+      "type": "folder",
+      "name": "Story Writers",
+      "children": [
+        {
+          "type": "page",
+          "name": "Getting Started",
+          "url": "/docs/writers/getting-started"
+        },
+        {
+          "type": "page",
+          "name": "Lore Model",
+          "url": "/docs/writers/lore-model"
+        },
+        {
+          "type": "page",
+          "name": "Editorial Flow",
+          "url": "/docs/writers/editorial-flow"
+        },
+        {
+          "type": "page",
+          "name": "Chronology & Stories",
+          "url": "/docs/writers/chronology-and-stories"
+        },
+        {
+          "type": "page",
+          "name": "Visibility & Spoilers",
+          "url": "/docs/writers/visibility-and-spoilers"
+        },
+        {
+          "type": "page",
+          "name": "Story Example",
+          "url": "/docs/writers/story-example"
+        }
+      ]
     },
     {
-      "type": "page",
-      "name": "Lore Model & Nonlinear Storytelling",
-      "url": "/docs/lore-model"
+      "type": "folder",
+      "name": "System & Integrations",
+      "children": [
+        {
+          "type": "page",
+          "name": "Workspaces & Auth",
+          "url": "/docs/system/workspaces-and-auth"
+        },
+        {
+          "type": "page",
+          "name": "MCP & OAuth 2.1",
+          "url": "/docs/system/mcp-oauth"
+        }
+      ]
     },
     {
-      "type": "page",
-      "name": "MCP & OAuth 2.1",
-      "url": "/docs/mcp-oauth"
-    },
-    {
-      "type": "page",
-      "name": "Self-Hosting Atlas",
-      "url": "/docs/self-hosting"
+      "type": "folder",
+      "name": "Self-Hosting",
+      "children": [
+        {
+          "type": "page",
+          "name": "Self-Hosting Atlas",
+          "url": "/docs/hosting/self-hosting"
+        }
+      ]
     }
   ]
 }
