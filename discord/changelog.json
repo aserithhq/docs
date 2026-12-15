@@ -9,6 +9,41 @@
     "summary": "Member Verification & Anti-Alt Gate, Community Suggestions & Public Roadmap, Public Site Builder, Server Media Library, AutoMod presets & simulator, Finance Trade Logs, and Discord interaction safety fixes.",
     "changes": [
       {
+        "type": "feat",
+        "scope": "bot",
+        "text": "Act Normal! in Arcade",
+        "desc": "Complete secret assignments, dodge museum inspections and expose rivals in a best-of-three match. Face a suspect or drag BONK to aim, then release to strike the attendant marked by your private white ring. Play solo or with friends and watch the final seconds with identities revealed.",
+        "timestamp": "2026-12-13T11:14:33Z"
+      },
+      {
+        "type": "feat",
+        "scope": "bot",
+        "text": "Trigger Table in Arcade",
+        "desc": "Look around from your seat and tap a rival, or use the seat list if the 3D room is unavailable. Play solo or with up to six people, challenge predictions, and start a rematch from the results.",
+        "timestamp": "2026-12-13T10:02:33Z"
+      },
+      {
+        "type": "feat",
+        "scope": "bot",
+        "text": "Werewolf in Arcade",
+        "desc": "Find the Wolves at a seven-seat table in Timber Hall, Forest Clearing, or Ruined Chapel. Pick Solo, Duo, or Party from the Hub, let bots fill the remaining seats, and follow the instructions at the table through discussion, voting, and night actions. At night Wolves hunt among homes, the Seer inspects portraits in a mirror and villagers fall asleep until sunrise. Follow the speaker by their glowing candle, read messages and votes with the newest at the bottom, and reply directly during discussion. Switch on Jester for a separate daytime win condition. Watch the grass and pines sway, then review roles, events and chat on the results screen before a rematch or a return to the Hub.",
+        "timestamp": "2026-12-12T16:56:41Z"
+      },
+      {
+        "type": "change",
+        "scope": "bot",
+        "text": "Odd One Out voting and drawing",
+        "desc": "Your secret card flips into view and lands on Peek at different screen scales. Look for the same player avatars when giving clues and voting, then confirm your suspect or skip. Draw Together lets you edit a draft before sending it, and the final recap shows each cycle.",
+        "timestamp": "2026-12-12T07:03:37Z"
+      },
+      {
+        "type": "fix",
+        "scope": "bot",
+        "text": "Quest reward recovery",
+        "desc": "Quest XP and its item and coin rewards are saved together. Interrupted level-up effects stay queued for delivery or operator review, and retrying a temporary-role reward preserves its original expiry.",
+        "timestamp": "2026-12-11T03:00:00Z"
+      },
+      {
         "type": "change",
         "scope": "bot",
         "text": "Aserith Arcade preview improvements",

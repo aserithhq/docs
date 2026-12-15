@@ -1,0 +1,30 @@
+{
+  "name": "Aserith Atlas Documentation",
+  "children": [
+    {
+      "type": "page",
+      "name": "Atlas Documentation",
+      "url": "/docs"
+    },
+    {
+      "type": "page",
+      "name": "Getting Started",
+      "url": "/docs/getting-started"
+    },
+    {
+      "type": "page",
+      "name": "Lore Model & Nonlinear Storytelling",
+      "url": "/docs/lore-model"
+    },
+    {
+      "type": "page",
+      "name": "MCP & OAuth 2.1",
+      "url": "/docs/mcp-oauth"
+    },
+    {
+      "type": "page",
+      "name": "Self-Hosting Atlas",
+      "url": "/docs/self-hosting"
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Regenerate navigation.json from the markdown files in content/.
+"""Regenerate <app>/navigation.json from the markdown files in <app>/content/.
 
 A page's url maps to a content file:
-    /docs            -> content/index.md
-    /docs/<path>     -> content/<path>.md
+    /docs            -> <app>/content/index.md
+    /docs/<path>     -> <app>/content/<path>.md
 
 The generator preserves the order, names, and folder grouping already in
 navigation.json, and appends any content file that has no node yet. New pages
@@ -16,13 +16,10 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CONTENT = ROOT / "content"
-NAV = ROOT / "navigation.json"
-SITE_NAME = "Aserith Documentation"
 
 
-def url_for(md: Path) -> str:
-    rel = md.relative_to(CONTENT).with_suffix("")
+def url_for(content_dir: Path, md: Path) -> str:
+    rel = md.relative_to(content_dir).with_suffix("")
     if rel.name == "index" and rel.parent == Path("."):
         return "/docs"
     return "/docs/" + rel.as_posix()
@@ -52,17 +49,21 @@ def folder_for(url: str) -> str | None:
     return parts[0] if len(parts) > 1 else None
 
 
-def main() -> None:
-    if NAV.exists():
-        nav = json.loads(NAV.read_text(encoding="utf-8"))
+def generate_for_app(app_dir: Path) -> None:
+    content_dir = app_dir / "content"
+    nav_path = app_dir / "navigation.json"
+    site_name = f"Aserith {app_dir.name.title()} Documentation"
+
+    if nav_path.exists():
+        nav = json.loads(nav_path.read_text(encoding="utf-8"))
     else:
-        nav = {"name": SITE_NAME, "children": []}
+        nav = {"name": site_name, "children": []}
 
     have = existing_urls(nav)
-    pages = sorted(CONTENT.rglob("*.md"), key=lambda p: url_for(p))
+    pages = sorted(content_dir.rglob("*.md"), key=lambda p: url_for(content_dir, p))
 
     for md in pages:
-        url = url_for(md)
+        url = url_for(content_dir, md)
         if url in have:
             continue
         page = {"type": "page", "name": title_for(md), "url": url}
@@ -80,8 +81,13 @@ def main() -> None:
                 nav["children"].append(node)
             node["children"].append(page)
 
-    NAV.write_text(json.dumps(nav, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"navigation.json: {len(pages)} page(s) on disk")
+    nav_path.write_text(json.dumps(nav, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{app_dir.name}/navigation.json: {len(pages)} page(s) on disk")
+
+
+def main() -> None:
+    for app_dir in sorted(p for p in ROOT.iterdir() if p.is_dir() and (p / "content").is_dir()):
+        generate_for_app(app_dir)
 
 
 if __name__ == "__main__":
