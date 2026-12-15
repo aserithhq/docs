@@ -60,6 +60,7 @@ If you use `compose.yml` behind an existing proxy (Nginx, Traefik, or Cloudflare
 | `S3_PATH_STYLE` | Set `true` for R2 / MinIO path-style URLs |
 | `S3_PUBLIC_URL` | Public CDN/asset base URL if serving assets publicly |
 | `ASSET_SIGNING_KEY` | Random hex secret used to sign private asset URLs |
+
 :::
 
 ## Setting up Microsoft Entra ID (OIDC)
@@ -96,4 +97,127 @@ If your team uses Microsoft 365 / Entra ID, register a single-tenant app so only
 
 :::info
 The first verified user to sign in through Entra ID bootstraps the organization workspace named by `ASERITH_WORKSPACE_SLUG` (default `aserith`) as `owner`. Subsequent verified users in that tenant join automatically with the workspace's default role (`viewer` by default).
+:::
+
+## Using your own reverse proxy
+
+If you remove `caddy` from `compose.yml` and uncomment `ports` on `server` (`127.0.0.1:4000`) and `web` (`127.0.0.1:3000`), your reverse proxy must split traffic by path:
+
+- **To `server` (`4000`):** `/api/v1/*`, `/.well-known/oauth-*`, and `/mcp`
+- **To `web` (`3000`):** everything else (including `/docs` and `/api/search` for docs search)
+
+:::warning
+Do not proxy all of `/api/*` to `server:4000`. Docs search runs on `web:3000` at `/api/search`, so only `/api/v1/*` should go to `server:4000`.
+:::
+
+:::tabs
+=== Nginx
+```nginx
+server {
+    listen 443 ssl http2;
+    server_name atlas.example.com;
+
+    # Backend API, OAuth discovery, and MCP
+    location ^~ /api/v1/ {
+        proxy_pass http://127.0.0.1:4000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location ^~ /.well-known/oauth- {
+        proxy_pass http://127.0.0.1:4000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location = /mcp {
+        proxy_pass http://127.0.0.1:4000;
+        proxy_http_version 1.1;
+        proxy_buffering off;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # SvelteKit web app & SSR /docs
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+=== Traefik
+Add labels to `server` and `web` in `compose.yml` (assuming an external `proxy` network and `websecure` entrypoint):
+
+```yaml
+services:
+  server:
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.atlas-api.rule=Host(`atlas.example.com`) && (PathPrefix(`/api/v1`) || PathPrefix(`/.well-known/oauth-`) || Path(`/mcp`))"
+      - "traefik.http.routers.atlas-api.entrypoints=websecure"
+      - "traefik.http.routers.atlas-api.tls=true"
+      - "traefik.http.routers.atlas-api.priority=20"
+      - "traefik.http.services.atlas-api.loadbalancer.server.port=4000"
+
+  web:
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.atlas-web.rule=Host(`atlas.example.com`)"
+      - "traefik.http.routers.atlas-web.entrypoints=websecure"
+      - "traefik.http.routers.atlas-web.tls=true"
+      - "traefik.http.routers.atlas-web.priority=10"
+      - "traefik.http.services.atlas-web.loadbalancer.server.port=3000"
+```
+
+=== Caddy
+```caddy
+atlas.example.com {
+    encode gzip zstd
+
+    handle /api/v1/* {
+        reverse_proxy 127.0.0.1:4000
+    }
+
+    handle /.well-known/oauth-* {
+        reverse_proxy 127.0.0.1:4000
+    }
+
+    handle /mcp {
+        reverse_proxy 127.0.0.1:4000
+    }
+
+    handle {
+        reverse_proxy 127.0.0.1:3000
+    }
+}
+```
+
+=== Cloudflare Tunnel
+In your tunnel's **Published application routes**, put the specific backend paths above the catch-all route (order matters in `cloudflared` ingress):
+
+```yaml
+ingress:
+  - hostname: atlas.example.com
+    path: /api/v1/*
+    service: http://127.0.0.1:4000
+  - hostname: atlas.example.com
+    path: /.well-known/oauth-*
+    service: http://127.0.0.1:4000
+  - hostname: atlas.example.com
+    path: /mcp
+    service: http://127.0.0.1:4000
+  - hostname: atlas.example.com
+    service: http://127.0.0.1:3000
+  - service: http_status:404
+```
 :::
