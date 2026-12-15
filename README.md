@@ -1,35 +1,40 @@
-# Aserith public docs
+<h1 align="center">Aserith Docs</h1>
 
-Source for Aserith's public documentation.
+<p align="center">
+  Public documentation source for Aserith products.
+</p>
 
-Docs is used at **https://aserith.com/docs**
+<p align="center">
+  <a href="https://aserith.com/docs">Aserith Discord Bot</a> ·
+  <a href="https://atlas.aserith.com">Atlas</a>
+</p>
 
+---
+
+## Structure
+
+Each top-level folder is one app with its own `content/` tree and generated `navigation.json`:
+
+```text
+docs/
+├── discord/
+│   ├── navigation.json   sidebar tree (page / folder nodes)
+│   ├── changelog.json    release notes
+│   ├── content/          markdown, one file per page
+│   └── images/           assets referenced from markdown
+├── atlas/
+│   ├── navigation.json
+│   └── content/
+└── scripts/
+    └── gen_nav.py        regenerates <app>/navigation.json
 ```
-public-docs/
-├── navigation.json   sidebar tree (page / folder nodes, each page -> a content file by url)
-├── content/          markdown, one file per page
-│   ├── index.md            -> /docs
-│   ├── getting-started.md  -> /docs/getting-started
-│   ├── ai/
-│   │   ├── overview.md     -> /docs/ai/overview
-│   │   └── limits.md       -> /docs/ai/limits
-│   └── privacy/
-│       └── overview.md     -> /docs/privacy/overview
-└── images/           assets referenced from markdown
-```
 
-## navigation.json
+## Navigation
 
-Maps the sidebar. A `page` node has a `name` and a `url`; a `folder` node has a `name` and `children`. A page's `url` maps to a content file: `/docs` → `content/index.md`, `/docs/<path>` → `content/<path>.md`.
+A page's `url` maps to `<app>/content/`: `/docs` -> `content/index.md`, `/docs/<path>` -> `content/<path>.md`.
 
-It can be edited by hand, or regenerated from the files in `content/` by the GitHub Action in `.github/workflows/`. The generator keeps the existing order and names where a page already appears, and appends any new content files it finds. Run it locally with:
+`navigation.json` can be edited by hand or regenerated for all apps by `.github/workflows/gen-nav.yml`. It preserves existing order and names while appending new pages:
 
-```
+```bash
 python scripts/gen_nav.py
 ```
-
-## Writing
-
-- Straight to the point. State the fact, not the journey to it.
-- Prefer tables and short lists over long prose.
-- Ground every claim in the running system. The source of truth for AI behavior is `ChilledChino/AI_RULES.md` in the bot repo.
