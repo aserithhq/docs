@@ -61,6 +61,19 @@ If you use `compose.yml` behind an existing proxy (Nginx, Traefik, or Cloudflare
 | `S3_PUBLIC_URL` | Optional public CDN/asset base URL for `public`-visibility assets. When set, Atlas serves public assets directly via this URL; if unset or unreachable, Atlas automatically falls back to streaming them privately through the API (`?private=1`). |
 | `ASSET_SIGNING_KEY` | Random hex secret used to sign private asset URLs |
 
+=== Quotas
+| Variable | Purpose |
+|---|---|
+| `QUOTA_ENABLED` | Set `true` to turn on workspace limits (default `false`, so self-hosted installs are unlimited by default) |
+| `QUOTA_STORAGE_MIB` | Max S3 storage per workspace in MiB (default `30`, `0` = unlimited) |
+| `QUOTA_MAX_RECORDS` | Max lore records per workspace (default `1500`, `0` = unlimited) |
+| `QUOTA_MAX_WORKSPACES` | Max non-internal workspaces an account can own (default `3`, `0` = unlimited) |
+| `INTERNAL_WORKSPACES` | Semicolon- or comma-separated list of internal domains or workspace slugs that skip quotas (for example `aserith.com;my-team`). Only put domains or slugs you own here. Never add public email domains like `gmail.com` or `icloud.com`, because anyone can sign up with them. |
+
+:::info
+Quotas do not depend on which login provider someone uses. Any workspace whose verified domain or slug matches `INTERNAL_WORKSPACES` is exempt, and everything else follows the quota rules when `QUOTA_ENABLED=true`.
+:::
+
 :::
 
 ## Setting up Microsoft Entra ID (OIDC)
