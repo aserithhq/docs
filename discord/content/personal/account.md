@@ -1,3 +1,7 @@
+---
+description: "Manage your personal Aserith profile, language, character tone, and custom Canvas preferences across Discord servers, DMs, and /me."
+---
+
 # Account, Workspace & Profile
 
 Personal Aserith preferences follow your Discord account across servers, DMs, group DMs, and `/me`.

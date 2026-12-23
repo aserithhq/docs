@@ -1,3 +1,7 @@
+---
+description: "Plain-English privacy rules covering what Aserith collects, protects, and deletes across Discord, Eiryn AI, web chat, and recordings."
+---
+
 # Privacy & Data Rules
 
 How Aserith collects, protects, and deletes your data across Discord, the web workspace, **Eiryn AI**, and voice recordings.

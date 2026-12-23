@@ -1,3 +1,7 @@
+---
+description: "Monitor live Minecraft, Source, FiveM, and custom game servers with player counts, status panels, and alerts in Discord."
+---
+
 # Game Server Monitor
 
 Track live server status, player counts, and custom metrics from Discord and **Dashboard → Game Server Monitor** (`/dashboard/<id>/game-server-monitor`). Access is controlled by the **Game server monitor** [permission](/docs/reference/permissions).

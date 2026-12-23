@@ -1,3 +1,7 @@
+---
+description: "Collect community suggestions with Discord and web voting, duplicate merging, and a free public Kanban roadmap for up to 10 boards."
+---
+
 # Community Suggestions & Public Roadmap
 
 Collect community ideas, let members vote with Discord buttons or on the web, merge duplicate posts without losing votes, and share a live Kanban roadmap.

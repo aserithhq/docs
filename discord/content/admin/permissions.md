@@ -1,3 +1,7 @@
+---
+description: "Configure 3-level role-based access control (RBAC) across every Aserith dashboard module to delegate moderation and setup safely."
+---
+
 # Dashboard Permissions (RBAC)
 
 Control who can view or modify each part of Aserith in **Dashboard → Permissions** (`/dashboard/<id>/permissions`).

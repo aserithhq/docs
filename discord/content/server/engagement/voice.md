@@ -1,3 +1,7 @@
+---
+description: "Create temporary Join to Create Discord voice rooms with automatic naming, permissions, and cleanup when members leave."
+---
+
 # Managed Voice Channels
 
 Let members spawn temporary voice rooms automatically by joining a "Join to Create" voice channel.

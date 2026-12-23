@@ -1,3 +1,7 @@
+---
+description: "Build multi-page Discord surveys, RSVPs, feedback forms, and staff applications with review queues and shareable public links."
+---
+
 # Forms & Staff Applications
 
 Build multi-page surveys, RSVPs, anonymous member feedback, public links, and staff applications in **Dashboard → Forms** (`/dashboard/<id>/forms`), controlled by the **Forms** [permission](/docs/reference/permissions).

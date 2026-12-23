@@ -1,0 +1,21 @@
+{
+  "name": "Aserith Docs",
+  "short_name": "Aserith Docs",
+  "description": "Official documentation hub for Aserith for Discord, Atlas, and upcoming Aserith products.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07080e",
+  "theme_color": "#07080e",
+  "icons": [
+    {
+      "src": "/brand/aserith-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/brand/aserith-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

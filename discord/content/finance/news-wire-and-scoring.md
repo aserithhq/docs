@@ -1,3 +1,7 @@
+---
+description: "Track 30+ live financial, macro, and crypto feeds grouped into deduplicated stories with automated market impact badges."
+---
+
 # News Wire, Story Grouping & Impact Badges
 
 Aserith monitors 30+ official financial, regulatory, macro, and crypto feeds in real time, groups duplicate coverage into one story, and tags each headline by market impact so you don't drown in noise.

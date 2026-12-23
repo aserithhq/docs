@@ -1,3 +1,7 @@
+---
+description: "Index approved docs, channels, and notes into Server Knowledge so Eiryn answers Discord questions strictly from your sources with citations."
+---
+
 # Server Knowledge & /ask-server
 
 Server Knowledge lets admins index approved content so Eiryn answers member (or public) questions strictly from your sources with citations, and says it is not sure when evidence is weak.

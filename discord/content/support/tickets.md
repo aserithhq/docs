@@ -1,3 +1,7 @@
+---
+description: "Submit bug reports, feedback, or feature requests to the Aserith team via /report or the web and follow staff replies directly."
+---
+
 # Bug Reports, Feedback & Tickets
 
 Submit bug reports, feedback, or feature requests to the Aserith team and follow replies from Discord or the web.

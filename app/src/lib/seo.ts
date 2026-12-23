@@ -3,37 +3,96 @@ import type { ServiceManifestEntry } from './types.ts';
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://docs.aserith.com').replace(/\/+$/, '');
 export const SITE_NAME = 'Aserith Docs';
+export const OG_IMAGE_DEFAULT = '/og/default.png';
+
+const SERVICE_OG_IMAGES = new Set(['discord', 'atlas']);
+
+export function ogImageForService(serviceSlug?: string): string {
+  if (serviceSlug && SERVICE_OG_IMAGES.has(serviceSlug)) {
+    return `/og/${serviceSlug}.png`;
+  }
+  return OG_IMAGE_DEFAULT;
+}
+
+function absoluteUrl(pathOrUrl: string): string {
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  const normalized = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`;
+  return `${SITE_URL}${normalized === '/' ? '' : normalized}`;
+}
 
 export function buildMetadata(opts: {
   path: string;
+  canonical?: string;
   title: string;
   description: string;
   keywords?: string[];
   section?: string;
   type?: 'website' | 'article';
+  image?: string;
+  imageAlt?: string;
+  modifiedTime?: string;
   noindex?: boolean;
 }): Metadata {
-  const url = `${SITE_URL}${opts.path === '/' ? '' : opts.path}`;
+  const canonicalUrl = absoluteUrl(opts.canonical || opts.path);
+  const imageUrl = absoluteUrl(opts.image || OG_IMAGE_DEFAULT);
+  const imageAlt = opts.imageAlt || opts.title;
+
   return {
     title: opts.title,
     description: opts.description,
     keywords: opts.keywords?.length ? opts.keywords : undefined,
-    alternates: { canonical: url },
-    robots: opts.noindex ? { index: false, follow: false } : { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
+    alternates: { canonical: canonicalUrl },
+    robots: opts.noindex
+      ? { index: false, follow: false }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-snippet': -1,
+            'max-image-preview': 'large',
+            'max-video-preview': -1,
+          },
+        },
     openGraph: {
       type: opts.type ?? 'article',
       siteName: SITE_NAME,
       title: opts.title,
       description: opts.description,
-      url,
+      url: canonicalUrl,
       locale: 'en_US',
       section: opts.section,
+      modifiedTime: opts.modifiedTime,
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: imageAlt,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: opts.title,
       description: opts.description,
+      images: [imageUrl],
     },
+  };
+}
+
+function organizationNode() {
+  return {
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: 'Aserith',
+    url: 'https://aserith.com',
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}/brand/aserith-icon.png`,
+    },
+    sameAs: ['https://github.com/aserithhq'],
   };
 }
 
@@ -41,24 +100,14 @@ export function hubJsonLd(services: ServiceManifestEntry[]) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#organization`,
-        name: 'Aserith',
-        url: 'https://aserith.com',
-        sameAs: ['https://github.com/aserithhq'],
-      },
+      organizationNode(),
       {
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#website`,
         name: SITE_NAME,
         url: SITE_URL,
+        inLanguage: 'en',
         publisher: { '@id': `${SITE_URL}/#organization` },
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: `${SITE_URL}/?q={search_term_string}`,
-          'query-input': 'required name=search_term_string',
-        },
       },
       {
         '@type': 'ItemList',
@@ -83,7 +132,7 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
       '@type': 'ListItem',
       position: i + 1,
       name: item.name,
-      item: `${SITE_URL}${item.path === '/' ? '' : item.path}`,
+      item: absoluteUrl(item.path),
     })),
   };
 }
@@ -92,10 +141,15 @@ export function techArticleJsonLd(opts: {
   title: string;
   description: string;
   path: string;
+  canonical?: string;
   service: ServiceManifestEntry;
   section?: string;
+  image?: string;
+  lastModified?: string;
 }) {
-  const url = `${SITE_URL}${opts.path}`;
+  const url = absoluteUrl(opts.canonical || opts.path);
+  const imageUrl = absoluteUrl(opts.image || ogImageForService(opts.service.slug));
+
   return {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
@@ -103,6 +157,9 @@ export function techArticleJsonLd(opts: {
     description: opts.description,
     url,
     mainEntityOfPage: url,
+    inLanguage: 'en',
+    image: imageUrl,
+    ...(opts.lastModified ? { dateModified: opts.lastModified } : {}),
     articleSection: opts.section || opts.service.name,
     about: {
       '@type': 'SoftwareApplication',
@@ -110,13 +167,11 @@ export function techArticleJsonLd(opts: {
       applicationCategory: 'UtilitiesApplication',
       url: opts.service.appUrl || `${SITE_URL}/${opts.service.slug}`,
     },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Aserith',
-      url: 'https://aserith.com',
-    },
+    author: organizationNode(),
+    publisher: organizationNode(),
     isPartOf: {
       '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
       name: SITE_NAME,
       url: SITE_URL,
     },

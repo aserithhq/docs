@@ -1,3 +1,7 @@
+---
+description: "Configure personal and organization Atlas workspaces with Google OIDC and Microsoft Entra ID authentication."
+---
+
 # Workspaces & Auth
 
 Atlas supports both personal workspaces for solo writers and organization workspaces for teams.

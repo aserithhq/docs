@@ -1,3 +1,7 @@
+---
+description: "Learn how Aserith user-owned subscriptions work, how to share premium perks to servers, and where to inspect plan limits."
+---
+
 # Plans & Limits
 
 Aserith uses a **user-owned premium model**: your subscription belongs to your Discord account and can be shared to servers you choose via [`/account`](/docs/reference/commands) (`premium`) or `/me/subscription`.

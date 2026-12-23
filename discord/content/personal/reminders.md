@@ -1,3 +1,7 @@
+---
+description: "Create one-off and recurring reminders delivered via Discord DM from any server, DM, group DM, or the /me/reminders web workspace."
+---
+
 # Reminders
 
 Create one-off or recurring reminders delivered by Discord DM, from any server, DM, group DM, or `/me/reminders`.

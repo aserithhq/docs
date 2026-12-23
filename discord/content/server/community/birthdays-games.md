@@ -1,3 +1,7 @@
+---
+description: "Celebrate member birthdays automatically and run lightweight Discord mini-games configured through /configure or the web dashboard."
+---
+
 # Birthdays & Mini-Games
 
 ## Birthdays

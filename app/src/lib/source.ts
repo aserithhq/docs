@@ -15,9 +15,22 @@ const LOCAL_DIR = path.resolve(process.cwd(), process.env.DOCS_LOCAL_DIR || '..'
 const CORE_API_BUILD_URL = (process.env.CORE_API_BUILD_URL || '').trim().replace(/\/+$/, '');
 
 let manifestCache: ServicesManifest | null = null;
+let lastModCache: Record<string, string> | null = null;
 const treeCache = new Map<string, DocsTree>();
 const pagesCache = new Map<string, Map<string, LoadedDocPage>>();
 const commandCache = new Map<string, Record<string, CommandMeta>>();
+
+export async function getLastModifiedMap(): Promise<Record<string, string>> {
+  if (lastModCache) return lastModCache;
+  try {
+    const raw = await fs.readFile(path.join(process.cwd(), 'public', 'lastmod.json'), 'utf8');
+    const parsed = JSON.parse(raw) as Record<string, string>;
+    lastModCache = parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    lastModCache = {};
+  }
+  return lastModCache;
+}
 
 export async function getManifest(): Promise<ServicesManifest> {
   if (manifestCache) return manifestCache;
@@ -164,6 +177,7 @@ export async function getServicePages(serviceSlug: string): Promise<Map<string, 
 
   const tree = await getServiceTree(serviceSlug);
   if (!tree) return map;
+  const lastModMap = await getLastModifiedMap();
 
   const refs = flattenPages(serviceSlug, tree);
   for (const ref of refs) {
@@ -180,6 +194,7 @@ export async function getServicePages(serviceSlug: string): Promise<Map<string, 
         frontmatter: meta,
         body,
         source: 'static',
+        lastModified: lastModMap[serviceUrlOf(service.slug, ref.slug)],
       });
     } catch {
       /* may come from dynamic source below */
@@ -189,7 +204,10 @@ export async function getServicePages(serviceSlug: string): Promise<Map<string, 
   const dyn = await fetchDynamicSnapshot(service);
   if (dyn.pages.size > 0) {
     for (const [slug, page] of dyn.pages.entries()) {
-      map.set(slug, page);
+      map.set(slug, {
+        ...page,
+        lastModified: page.lastModified ?? lastModMap[serviceUrlOf(service.slug, slug)],
+      });
     }
   } else {
     for (const fb of FALLBACK_REFERENCE_PAGES[service.slug] ?? []) {

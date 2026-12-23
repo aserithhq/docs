@@ -1,3 +1,7 @@
+---
+description: "Set up automatic join autoroles and interactive self-assignable Discord role menus from /configure or Dashboard Roles & Menus."
+---
+
 # Autoroles & Role Menus
 
 Manage automatic join roles and self-assignable role menus in [`/configure`](/docs/reference/commands) (`roles`, `joinroles`) or **Dashboard → Onboarding & XP → Roles & Menus** (`/dashboard/<id>/roles`).

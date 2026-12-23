@@ -6,6 +6,13 @@ import DocsSearchModal from './DocsSearchModal';
 
 export default function HubSearchTrigger() {
   const [open, setOpen] = useState(false);
+  const [shortcutLabel, setShortcutLabel] = useState('Ctrl K');
+
+  useEffect(() => {
+    if (/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent)) {
+      setShortcutLabel('⌘K');
+    }
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -23,7 +30,7 @@ export default function HubSearchTrigger() {
       <button type="button" className="ds-hub-search" onClick={() => setOpen(true)}>
         <MdSearch size={18} aria-hidden />
         <span>Search across all Aserith documentation...</span>
-        <kbd className="ds-kbd">Ctrl K</kbd>
+        <kbd className="ds-kbd">{shortcutLabel}</kbd>
       </button>
       <DocsSearchModal open={open} onClose={() => setOpen(false)} />
     </>

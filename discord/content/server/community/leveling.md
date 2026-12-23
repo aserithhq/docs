@@ -1,3 +1,7 @@
+---
+description: "Reward active Discord members with message and voice XP, custom Canvas rank cards, leaderboards, and automatic level role rewards."
+---
+
 # Leveling & XP
 
 Reward active members with message and voice XP, ranks, Canvas rank cards, and automatic role rewards.

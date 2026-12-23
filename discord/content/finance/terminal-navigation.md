@@ -1,3 +1,7 @@
+---
+description: "Navigate Aserith Finance across personal and server alert contexts, the CMD> keyboard console, and mobile-friendly layouts."
+---
+
 # Terminal Navigation, `CMD>` Console & Mobile
 
 ## Context Switcher (`ME` vs Server)

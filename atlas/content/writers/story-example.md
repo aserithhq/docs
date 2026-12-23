@@ -1,3 +1,7 @@
+---
+description: "Follow the complete Lantern at Redreach walkthrough to see how events, beliefs, and reveals fit together inside Atlas."
+---
+
 # Story Example: The Lantern at Redreach
 
 This walkthrough shows how to model a short story in Atlas from scratch using a standalone fictional example.

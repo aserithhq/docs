@@ -1,3 +1,7 @@
+---
+description: "Let members report messages privately via right-click Apps and route moderation events into configurable Discord audit log channels."
+---
+
 # Member Reports & Mod Logs
 
 ## Member Reports

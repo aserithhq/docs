@@ -1,3 +1,7 @@
+---
+description: "Snapshot Discord roles and channels, diff changes against the live server, restore deleted structure, and enable anti-nuke protection."
+---
+
 # Snapshots & Anti-Nuke
 
 Back up your server's roles and channels, diff changes against the live server, restore deleted structure, and enable opt-in protection against mass deletions or bans in **Dashboard → Snapshots** (`/dashboard/<id>/snapshots`).

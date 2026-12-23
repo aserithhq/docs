@@ -1,3 +1,7 @@
+---
+description: "Set up multi-desk Discord support ticket panels with private threads, intake forms, and optional Eiryn AI first-response triage."
+---
+
 # Support Desks & Ticket Types
 
 Support Desk lets members open private support threads from a Discord panel, with optional AI triage from Eiryn before handing off to staff.

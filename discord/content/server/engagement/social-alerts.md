@@ -1,3 +1,7 @@
+---
+description: "Send automatic Discord alerts for new uploads, livestreams, posts, and code releases configured in Dashboard Social Alerts."
+---
+
 # Social Alerts
 
 Post automatic Discord notifications when creators upload videos, go live, post updates, or ship code. Configure feeds in [`/configure`](/docs/reference/commands) (`socialalerts`) or **Dashboard → Social Alerts** (`/dashboard/<id>/socialalerts`).

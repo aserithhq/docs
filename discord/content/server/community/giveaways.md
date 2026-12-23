@@ -1,3 +1,7 @@
+---
+description: "Create, schedule, edit, and reroll Discord giveaways directly from /giveaway or the Aserith dashboard Giveaway manager."
+---
+
 # Creating & Managing Giveaways
 
 Run giveaways in Discord and on the web with [`/giveaway`](/docs/reference/commands) or **Dashboard → Giveaways** (`/dashboard/<id>/giveaway`).

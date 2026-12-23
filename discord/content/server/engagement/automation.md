@@ -1,3 +1,7 @@
+---
+description: "Automate Discord server tasks with visual Trigger, Conditions, and Actions workflows built manually or from plain-English prompts."
+---
+
 # Server Automation (Workflows)
 
 Build **Trigger → Conditions → Actions** rules visually or from plain English in [`/automate`](/docs/reference/commands) or **Dashboard → Workflows** (`/dashboard/<id>/automation`), controlled by the **Automation** [module](/docs/reference/permissions).

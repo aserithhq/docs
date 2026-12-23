@@ -1,3 +1,7 @@
+---
+description: "Let Discord members subscribe to watched words and receive private DM alerts when matches appear in channels they can view."
+---
+
 # Keyword Alerts
 
 Let members watch specific words in your server and receive a Discord DM whenever someone posts a match in a channel they can see. Keyword Alerts start **off by default** until an admin turns them on.

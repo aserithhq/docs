@@ -1,3 +1,7 @@
+---
+description: "Track Discord server growth, member retention, and activity trends with scheduled report digests in Dashboard Analytics."
+---
+
 # Analytics & Scheduled Reports
 
 Track server activity, member retention, and scheduled digests in [`/configure`](/docs/reference/commands) (`analytics`), [`/analytics`](/docs/reference/commands), or **Dashboard → Analytics** (`/dashboard/<id>/analytics` and `/dashboard/<id>/analytics-settings`).

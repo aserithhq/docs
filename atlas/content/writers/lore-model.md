@@ -1,3 +1,7 @@
+---
+description: "Understand the 9 Atlas record kinds that separate objective canon facts, character beliefs, and audience revelations."
+---
+
 # Lore Model
 
 Atlas splits worldbuilding into 9 record kinds. The goal is to separate **what is true in the world**, **who thinks it is true**, and **when the audience learns it**.

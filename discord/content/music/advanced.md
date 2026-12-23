@@ -1,3 +1,7 @@
+---
+description: "Configure smooth 1 to 12 second crossfade transitions, automix autoplay queues, and live synced lyrics for Discord voice music."
+---
+
 # Crossfade, Autoplay & Lyrics
 
 ## Crossfade & Automix

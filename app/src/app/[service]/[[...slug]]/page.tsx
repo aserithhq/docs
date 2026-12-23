@@ -4,10 +4,12 @@ import { notFound } from 'next/navigation';
 import { compiler } from '@/lib/compiler';
 import { getCommandIndex, getService, getServicePage, getServices, getServiceTree } from '@/lib/source';
 import { buildPageMetaMap, flattenPages, neighbours, serviceUrlOf, trailTo } from '@/lib/tree';
-import { breadcrumbJsonLd, buildMetadata, techArticleJsonLd } from '@/lib/seo';
+import { breadcrumbJsonLd, buildMetadata, ogImageForService, techArticleJsonLd } from '@/lib/seo';
 import { getMDXComponents } from '@/components/mdx';
 import JsonLd from '@/components/JsonLd';
 import PageFeedback from '@/components/PageFeedback';
+import DocsToc from '@/components/DocsToc';
+import CopyPageButton from '@/components/CopyPageButton';
 
 type PageProps = {
   params: Promise<{ service: string; slug?: string[] }>;
@@ -50,11 +52,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return buildMetadata({
     path,
+    canonical: page.frontmatter.canonical,
     title,
     description: page.description,
     keywords: page.frontmatter.keywords ?? svc.keywords,
     section,
     type: docSlug === 'index' ? 'website' : 'article',
+    image: ogImageForService(svc.slug),
+    imageAlt: `${page.title} | ${svc.name} Documentation`,
+    modifiedTime: page.lastModified,
     noindex: page.frontmatter.noindex,
   });
 }
@@ -80,8 +86,16 @@ export default async function ServiceDocPage({ params }: PageProps) {
   const crumbs = [
     { name: 'Docs', path: '/' },
     { name: svc.shortName, path: `/${svc.slug}` },
+    ...(trail?.folderItems ?? [])
+      .filter((f) => f.url !== path && f.url !== `/${svc.slug}`)
+      .map((f) => ({ name: f.name, path: f.url })),
     ...(docSlug !== 'index' ? [{ name: page.title, path }] : []),
   ];
+
+  const editUrl =
+    page.source === 'static' && svc.repoUrl
+      ? `${svc.repoUrl.replace(/\/tree\//, '/blob/')}/content/${docSlug}.md`
+      : null;
 
   return (
     <>
@@ -91,15 +105,25 @@ export default async function ServiceDocPage({ params }: PageProps) {
           title: page.title,
           description: page.description,
           path,
+          canonical: page.frontmatter.canonical,
           service: svc,
           section: trail?.folders.join(' / '),
+          image: ogImageForService(svc.slug),
+          lastModified: page.lastModified,
         })}
       />
       <div className="docs-page">
+        <DocsToc headings={headings} />
+
         <article className="docs-prose">
-          {page.source === 'dynamic' && (
-            <span className="docs-source-badge">Generated reference</span>
-          )}
+          <div className="docs-article-bar">
+            {page.source === 'dynamic' ? (
+              <span className="docs-source-badge">Generated reference</span>
+            ) : (
+              <span />
+            )}
+            <CopyPageButton markdown={page.body} />
+          </div>
           <Content
             components={getMDXComponents({
               service: svc.slug,
@@ -111,17 +135,15 @@ export default async function ServiceDocPage({ params }: PageProps) {
           />
         </article>
 
-        {headings.length > 1 && (
-          <aside className="docs-toc" aria-label="On this page">
-            <p>On this page</p>
-            <ul>
-              {headings.map((t) => (
-                <li key={t.url} className={t.depth === 3 ? 'sub' : undefined}>
-                  <a href={t.url}>{t.title}</a>
-                </li>
-              ))}
-            </ul>
-          </aside>
+        {(page.lastModified || editUrl) && (
+          <div className="docs-meta-row">
+            {page.lastModified ? <span>Last updated {page.lastModified}</span> : <span />}
+            {editUrl && (
+              <a href={editUrl} target="_blank" rel="noopener noreferrer">
+                Edit this page on GitHub
+              </a>
+            )}
+          </div>
         )}
 
         {(prev || next) && (

@@ -59,15 +59,34 @@ export function trailTo(
   service: string,
   tree: DocsTree,
   path: string,
-): { folders: string[]; page: DocsPageRef } | null {
+): { folders: string[]; folderItems: { name: string; url: string }[]; page: DocsPageRef } | null {
   const target = normalizePath(path);
-  const walk = (nodes: DocsNode[], folders: string[]): { folders: string[]; page: DocsPageRef } | null => {
+  const firstUrl = (nodes: DocsNode[]): string | null => {
+    for (const c of nodes) {
+      if (c.type === 'page') return c.url;
+      if (c.type === 'folder') {
+        const found = firstUrl(c.children);
+        if (found) return found;
+      }
+    }
+    return null;
+  };
+  const walk = (
+    nodes: DocsNode[],
+    folderItems: { name: string; url: string }[],
+  ): { folders: string[]; folderItems: { name: string; url: string }[]; page: DocsPageRef } | null => {
     for (const n of nodes) {
       if (n.type === 'page' && normalizePath(n.url) === target) {
-        return { folders, page: { slug: slugFromServiceUrl(service, n.url), title: n.name, url: n.url } };
+        return {
+          folders: folderItems.map((f) => f.name),
+          folderItems,
+          page: { slug: slugFromServiceUrl(service, n.url), title: n.name, url: n.url },
+        };
       }
       if (n.type === 'folder') {
-        const hit = walk(n.children, [...folders, n.name]);
+        const entryUrl = firstUrl(n.children);
+        const nextItems = entryUrl ? [...folderItems, { name: n.name, url: entryUrl }] : folderItems;
+        const hit = walk(n.children, nextItems);
         if (hit) return hit;
       }
     }

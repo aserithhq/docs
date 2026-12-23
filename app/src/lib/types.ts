@@ -66,4 +66,5 @@ export interface LoadedDocPage {
   frontmatter: ParsedFrontmatter;
   body: string;
   source: 'static' | 'dynamic';
+  lastModified?: string;
 }

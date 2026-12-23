@@ -1,3 +1,7 @@
+---
+description: "Connect Claude, Cursor, ChatGPT, or Antigravity to your Atlas workspace via the remote Streamable HTTP MCP server with OAuth 2.1."
+---
+
 # MCP & OAuth 2.1
 
 Atlas exposes a remote MCP server at `https://<your-domain>/mcp` using Streamable HTTP JSON-RPC 2.0. You can connect Claude, Cursor, ChatGPT, or Antigravity directly to your workspace.

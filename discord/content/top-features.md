@@ -1,3 +1,7 @@
+---
+description: "Overview of standout Aserith features across AI chat, Support Desk, AutoMod, Music, Canvas Studio, Economy, and Finance."
+---
+
 # Top Features
 
 The standout capabilities in Aserith. Jump straight to a section below, or open [Master Feature List](/docs/features) · [Commands](/docs/reference/commands) · [Permissions](/docs/reference/permissions) · [Pricing](/docs/reference/pricing).

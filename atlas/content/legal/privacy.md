@@ -1,3 +1,7 @@
+---
+description: "Privacy Policy explaining what data Aserith collects, stores, and lets you control when using the hosted Atlas service."
+---
+
 # Privacy Policy
 
 Last updated: December 15, 2026

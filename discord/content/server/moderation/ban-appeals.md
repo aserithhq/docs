@@ -1,3 +1,7 @@
+---
+description: "Give banned members a web appeal form and let moderators review, comment on, and resolve appeals inside Dashboard Ban Appeals."
+---
+
 # Ban Appeals
 
 Let banned members submit an appeal on the web while staff review and resolve requests in **Dashboard → Ban Appeals** (`/dashboard/<id>/appeals`). Ban Appeals start **off by default**.

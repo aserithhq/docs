@@ -1,3 +1,7 @@
+---
+description: "Control who can talk to Eiryn AI in your Discord server, including guest access, channel rules, and private /ask defaults."
+---
+
 # Access Levels & Guest Chat
 
 Server AI starts **off** until enabled in **Dashboard → AI Settings** (`/dashboard/<id>/ai`). While off, mentions receive at most one short notice per 30 minutes, and [`/ask`](/docs/reference/commands) runs as a private personal chat.

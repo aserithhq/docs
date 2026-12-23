@@ -1,3 +1,7 @@
+---
+description: "Design custom PNG welcome, farewell, rank, and profile cards up to 2000x2000 pixels and 60 layers in Aserith Canvas Studio."
+---
+
 # Custom Canvas Cards
 
 Design custom PNG welcome, farewell, rank, and profile cards (up to **2000x2000** pixels and **60 layers**) directly in **Dashboard → Canvas Templates** (`/dashboard/<id>/canvas`) and **Canvas Studio** (`/dashboard/<id>/canvas/studio`). Access follows the **Greetings** and **Leveling** [permissions](/docs/reference/permissions).

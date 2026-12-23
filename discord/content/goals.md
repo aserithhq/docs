@@ -1,3 +1,7 @@
+---
+description: "Goal-based quick links to set up game server monitoring, moderation, tickets, music, XP, economy, and AI workflows in Aserith."
+---
+
 # I want to...
 
 Pick a task to jump straight to the right command or dashboard page.

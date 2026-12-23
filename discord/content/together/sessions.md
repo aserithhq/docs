@@ -1,3 +1,7 @@
+---
+description: "Run instant-runoff ranked-choice voting inside Aserith Together plans, collect RSVPs, and hand groups straight into voice."
+---
+
 # Voting, Sessions & Voice Handoff
 
 ## Instant-Runoff Ranked-Choice Voting

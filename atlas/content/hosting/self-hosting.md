@@ -1,3 +1,7 @@
+---
+description: "Deploy Atlas with Docker Compose using prebuilt GHCR container images for server, web, or standalone self-hosted setups."
+---
+
 # Self-Hosting Atlas
 
 Atlas ships prebuilt container images on GHCR (`ghcr.io/aserithhq/atlas/server`, `ghcr.io/aserithhq/atlas/web`, and `ghcr.io/aserithhq/atlas/standalone`). The `deploy/` folder includes two Docker Compose files.

@@ -10,9 +10,11 @@ import HubSearchTrigger from '@/components/HubSearchTrigger';
 export const metadata: Metadata = buildMetadata({
   path: '/',
   title: 'Aserith Docs · Multi-Service Documentation Hub',
-  description: 'Documentation, setup guides, command references, and self-hosting manuals for Aserith for Discord, Atlas, and other Aserith products.',
+  description: 'Official documentation, setup guides, command references, and self-hosting manuals for Aserith for Discord, Atlas, and upcoming Aserith products.',
   keywords: ['Aserith documentation', 'Aserith Discord bot docs', 'Atlas worldbuilding docs'],
   type: 'website',
+  image: '/og/default.png',
+  imageAlt: 'Aserith Docs: Guides and reference for everything Aserith builds',
 });
 
 const SERVICE_VISUALS: Record<string, { art: string; mark: string; role: string }> = {
@@ -68,7 +70,7 @@ export default async function HubPage() {
       <JsonLd data={hubJsonLd(services)} />
       <div className="ds-hub">
         <div className="ds-hub-backdrop" aria-hidden>
-          <img src="/brand/hub-bg.jpg" alt="" />
+          <img src="/brand/hub-bg.jpg" alt="" width={1600} height={900} decoding="async" />
         </div>
 
         <div className="ds-hub-inner">
@@ -108,7 +110,7 @@ export default async function HubPage() {
               return (
                 <article key={svc.slug} className="ds-hub-card">
                   <Link href={`/${svc.slug}`} className="ds-hub-card-art" tabIndex={-1} aria-hidden>
-                    {visual && <img src={visual.art} alt="" />}
+                    {visual && <img src={visual.art} alt="" width={640} height={360} decoding="async" />}
                     <div className="ds-hub-card-art-fade" />
                     <div className="ds-hub-card-art-meta">
                       <span>{visual?.role ?? 'Documentation'}</span>

@@ -1,4 +1,4 @@
-# Cloudflare Pages headers for docs.aserith.com
+# Cloudflare Workers Static Assets headers for docs.aserith.com
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -7,7 +7,21 @@
   Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'
 
 /search-index.json
+  X-Robots-Tag: noindex, nofollow
   Cache-Control: public, max-age=300, stale-while-revalidate=600
+
+/lastmod.json
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=300
+
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/brand/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/og/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8
@@ -15,4 +29,10 @@
 
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
   Cache-Control: public, max-age=3600

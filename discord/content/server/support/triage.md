@@ -1,3 +1,7 @@
+---
+description: "Understand Support Desk ticket lifecycles, Eiryn AI triage grounded in Server Knowledge, escalation rules, and the live staff queue."
+---
+
 # AI Triage, Escalation & Queue
 
 ## Ticket Lifecycle

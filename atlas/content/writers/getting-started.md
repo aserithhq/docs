@@ -1,3 +1,7 @@
+---
+description: "Create your first Atlas worldbuilding workspace, add lore entries incrementally, and stage your first canon change set."
+---
+
 # Getting Started
 
 If you write stories or build worlds, start here. You do not need to set up everything upfront, because Atlas lets you grow your taxonomy as your world grows.

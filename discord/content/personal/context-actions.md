@@ -1,3 +1,7 @@
+---
+description: "Use right-click Apps message actions with Discord User Install to run Eiryn AI on any message in any server, DM, or group DM."
+---
+
 # Right-Click AI Actions
 
 With **User Install** authorized on your Discord account, you can run Eiryn AI actions on any message in any server, DM, or group DM.

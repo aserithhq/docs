@@ -1,3 +1,7 @@
+---
+description: "Record Discord voice meetings with explicit live consent controls and play back per-speaker audio securely for 7 days."
+---
+
 # Voice Recordings
 
 Record a Discord voice meeting with live consent controls and play it back per speaker for 7 days. Only available in pilot servers for now.

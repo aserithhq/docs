@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const LOCAL_DIR = path.resolve(ROOT, process.env.DOCS_LOCAL_DIR || '..');
@@ -47,8 +48,47 @@ function extractTitle(body, fallback) {
 
 function extractDescription(meta, body) {
   if (meta.description) return meta.description.slice(0, 160);
-  const p = plainText(body.replace(/^#\s+.+$/m, ''));
-  return p.length <= 160 ? p : `${p.slice(0, 157).trimEnd()}…`;
+  const p = body
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/^\s*:{3,}[a-z]*[^\n]*$/gm, ' ')
+    .replace(/^\s*={3,}[^\n]*$/gm, ' ')
+    .replace(/^\s*\|.*\|\s*$/gm, ' ')
+    .replace(/^\s*[-*_]{3,}\s*$/gm, ' ')
+    .replace(/^\s*#{1,6}\s+.+$/gm, ' ')
+    .replace(/^\s*>\s?/gm, '')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[`*_#]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (p.length <= 160) return p;
+  const cut = p.slice(0, 157);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > 90 ? cut.slice(0, space) : cut).replace(/[,:;.\-\s]+$/, '')}...`;
+}
+
+function buildGitDateMap(repoDir) {
+  const map = new Map();
+  try {
+    const out = execFileSync(
+      'git',
+      ['-C', repoDir, 'log', '--format=DATE:%cs', '--name-only', '--diff-filter=AM'],
+      { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 },
+    );
+    let currentDate = null;
+    for (const line of out.split(/\r?\n/)) {
+      if (line.startsWith('DATE:')) {
+        currentDate = line.slice(5).trim();
+      } else if (currentDate && line.trim()) {
+        const key = line.trim().replace(/\\/g, '/');
+        if (!map.has(key)) map.set(key, currentDate);
+      }
+    }
+  } catch {
+    /* non-git fallback */
+  }
+  return map;
 }
 
 function slugFromNavUrl(url) {
@@ -149,11 +189,14 @@ async function fetchDynamicPages(serviceSlug) {
       if (!pRes.ok) continue;
       const pJson = await pRes.json();
       if (pJson?.data?.markdown) {
+        const rawDate = pJson.data.updatedAt || pJson.data.generatedAt || '';
+        const dateMatch = /^(\d{4}-\d{2}-\d{2})/.exec(String(rawDate));
         pages.push({
           slug,
           title: pJson.data.title || item.name,
           markdown: pJson.data.markdown,
           source: 'dynamic',
+          updatedAt: dateMatch ? dateMatch[1] : undefined,
         });
       }
     }
@@ -166,9 +209,12 @@ async function fetchDynamicPages(serviceSlug) {
 async function main() {
   const manifestRaw = await fs.readFile(path.join(LOCAL_DIR, 'services.json'), 'utf8');
   const manifest = JSON.parse(manifestRaw);
+  const gitDates = buildGitDateMap(LOCAL_DIR);
+  const today = new Date().toISOString().slice(0, 10);
+  const lastModByUrl = {};
   const searchEntries = [];
   const sitemapUrls = [
-    { loc: `${SITE_URL}`, priority: '1.0', changefreq: 'weekly' },
+    { loc: `${SITE_URL}`, lastmod: today, priority: '1.0', changefreq: 'weekly' },
   ];
   const llmsLines = [
     `# ${manifest.brand} Documentation`,
@@ -239,8 +285,16 @@ async function main() {
         sections: sectionsOf(body),
       });
 
+      const relMd = `${svc.contentPath}/content/${page.slug}.md`.replace(/\\/g, '/');
+      const lastmod =
+        page.source === 'dynamic'
+          ? (page.updatedAt || today)
+          : (gitDates.get(relMd) || today);
+      lastModByUrl[urlPath] = lastmod;
+
       sitemapUrls.push({
         loc: fullUrl,
+        lastmod,
         priority: page.slug === 'index' ? '0.9' : page.slug.includes('/') ? '0.7' : '0.8',
         changefreq: page.source === 'dynamic' ? 'daily' : 'weekly',
       });
@@ -252,13 +306,20 @@ async function main() {
     llmsLines.push('');
   }
 
-  const today = new Date().toISOString().slice(0, 10);
+  const latestMod = sitemapUrls
+    .slice(1)
+    .map((u) => u.lastmod)
+    .filter(Boolean)
+    .sort()
+    .at(-1);
+  if (latestMod) sitemapUrls[0].lastmod = latestMod;
+
   const sitemapXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...sitemapUrls.map(
       (u) =>
-        `  <url><loc>${escapeXml(u.loc)}</loc><lastmod>${today}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`,
+        `  <url><loc>${escapeXml(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`,
     ),
     '</urlset>',
     '',
@@ -275,6 +336,7 @@ async function main() {
 
   await Promise.all([
     fs.writeFile(path.join(PUBLIC_DIR, 'search-index.json'), JSON.stringify(searchEntries), 'utf8'),
+    fs.writeFile(path.join(PUBLIC_DIR, 'lastmod.json'), JSON.stringify(lastModByUrl), 'utf8'),
     fs.writeFile(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf8'),
     fs.writeFile(path.join(PUBLIC_DIR, 'robots.txt'), robotsTxt, 'utf8'),
     fs.writeFile(path.join(PUBLIC_DIR, 'llms.txt'), llmsLines.join('\n'), 'utf8'),

@@ -5,6 +5,7 @@ import HeadingAnchor from './HeadingAnchor';
 import DocVideo from './DocVideo';
 import DocCodeBlock from './DocCodeBlock';
 import DocTabs from './DocTabs';
+import DocImage from './DocImage';
 import { normalizePath, rewriteDocHref } from '@/lib/tree';
 import { commandAnchorId, resolveCommandRef, type CommandMeta, type PageMeta } from '@/lib/command-links';
 
@@ -156,7 +157,7 @@ function makeDocMedia(service: string) {
     if (/\.(webm|mp4)(?:[?#].*)?$/i.test(resolved)) {
       return <DocVideo src={resolved} alt={alt} />;
     }
-    return <img src={resolved} alt={alt ?? ''} loading="lazy" className="doc-media w-full rounded-xl my-4" {...rest} />;
+    return <DocImage src={resolved} alt={alt ?? ''} className="doc-media w-full rounded-xl my-4" />;
   };
 }
 

@@ -1,3 +1,7 @@
+---
+description: "Block raids, spam bots, and ban-evading alt accounts with free Discord member verification that avoids false flags on shared Wi-Fi."
+---
+
 # Member Verification & Anti-Alt Gate
 
 Protect your server against raids, spam bots, and ban-evading alts without locking out real people on shared Wi-Fi.

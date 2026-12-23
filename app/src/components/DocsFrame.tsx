@@ -26,10 +26,24 @@ export default function DocsFrame({
   const [navOpen, setNavOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [shortcutLabel, setShortcutLabel] = useState('Ctrl K');
   const [askOpen, setAskOpen] = useState(() => {
     if (typeof window === 'undefined') return false;
     try { return window.sessionStorage.getItem('aserith-docs-ai-open') === '1'; } catch { return false; }
   });
+
+  useEffect(() => {
+    if (/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent)) {
+      setShortcutLabel('⌘K');
+    }
+  }, []);
+
+  useEffect(() => {
+    const active = document.querySelector('.ds-tree .ds-nav-link.active');
+    if (active instanceof HTMLElement) {
+      active.scrollIntoView({ block: 'nearest' });
+    }
+  }, [pathname]);
 
   useEffect(() => {
     try { window.sessionStorage.setItem('aserith-docs-ai-open', askOpen ? '1' : '0'); } catch { /* ignore */ }
@@ -113,8 +127,8 @@ export default function DocsFrame({
             <Link href={`/${currentService.slug}`}>{currentService.shortName}</Link>
             {trail?.folders.map((f) => (
               <React.Fragment key={f}>
-                <MdChevronRight size={14} aria-hidden />
-                <span>{f}</span>
+                <MdChevronRight size={14} className="ds-crumb-folder" aria-hidden />
+                <span className="ds-crumb-folder">{f}</span>
               </React.Fragment>
             ))}
             {trail && pathname !== `/${currentService.slug}` && (
@@ -129,7 +143,7 @@ export default function DocsFrame({
             <button type="button" className="ds-search-trigger" onClick={() => setSearchOpen(true)}>
               <MdSearch size={15} aria-hidden />
               <span>Search docs...</span>
-              <kbd className="ds-kbd">Ctrl K</kbd>
+              <kbd className="ds-kbd">{shortcutLabel}</kbd>
             </button>
             <button
               type="button"
@@ -219,7 +233,12 @@ function NavFolder({
   const hasActive = (list: DocsNode[]): boolean =>
     list.some((n) => (n.type === 'page' ? normalizePath(n.url) === pathname : n.type === 'folder' ? hasActive(n.children) : false));
 
-  const [open, setOpen] = useState(() => hasActive(items));
+  const activeInside = hasActive(items);
+  const [open, setOpen] = useState(() => activeInside);
+
+  useEffect(() => {
+    if (activeInside) setOpen(true);
+  }, [activeInside]);
 
   return (
     <div className="ds-nav-folder">

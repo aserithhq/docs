@@ -1,3 +1,7 @@
+---
+description: "Run role-hierarchy-safe Discord moderation commands and manage cases from slash commands or the ephemeral /mod panel."
+---
+
 # Moderation Commands & Cases
 
 Moderators can take action via slash commands or the ephemeral [`/mod`](/docs/reference/commands) panel. Every command enforces Discord's role hierarchy (bot vs. target, moderator vs. target, and server owner protection).

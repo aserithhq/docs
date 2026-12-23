@@ -45,14 +45,19 @@ export function extractDescription(body: string, fallback = ''): string {
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/^\s*:{3,}[a-z]*[^\n]*$/gm, ' ')
     .replace(/^\s*={3,}[^\n]*$/gm, ' ')
-    .replace(/^\s*\|[\s\-:|]+\|\s*$/gm, ' ')
+    .replace(/^\s*\|.*\|\s*$/gm, ' ')
+    .replace(/^\s*[-*_]{3,}\s*$/gm, ' ')
+    .replace(/^\s*#{1,6}\s+.+$/gm, ' ')
     .replace(/^\s*>\s?/gm, '')
-    .replace(/^#\s+.+$/m, ' ')
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, ' ')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[`*_#|]/g, ' ')
+    .replace(/[`*_#]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
   if (!plain) return fallback;
-  return plain.length <= 160 ? plain : `${plain.slice(0, 157).trimEnd()}…`;
+  if (plain.length <= 160) return plain;
+  const cut = plain.slice(0, 157);
+  const space = cut.lastIndexOf(' ');
+  const trimmed = (space > 90 ? cut.slice(0, space) : cut).replace(/[,:;.\-\s]+$/, '');
+  return `${trimmed}...`;
 }

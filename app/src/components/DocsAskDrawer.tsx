@@ -153,6 +153,22 @@ function SafeMarkdown({ text, onInternalNav }: { text: string; onInternalNav?: (
       i++;
       continue;
     }
+    if (/^\s*```/.test(raw)) {
+      const lang = raw.trim().slice(3).trim();
+      const codeLines: string[] = [];
+      i++;
+      while (i < lines.length && !/^\s*```/.test(lines[i])) {
+        codeLines.push(lines[i]);
+        i++;
+      }
+      if (i < lines.length) i++;
+      blocks.push(
+        <pre key={k++} className="ds-md-pre" data-lang={lang || undefined}>
+          <code>{codeLines.join('\n')}</code>
+        </pre>,
+      );
+      continue;
+    }
     if (/^\s*[-*]\s+/.test(raw)) {
       const items: React.ReactNode[] = [];
       while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
@@ -172,7 +188,7 @@ function SafeMarkdown({ text, onInternalNav }: { text: string; onInternalNav?: (
       continue;
     }
     const para: string[] = [];
-    while (i < lines.length && lines[i].trim() && !/^\s*(?:[-*]|\d+\.)\s+/.test(lines[i])) {
+    while (i < lines.length && lines[i].trim() && !/^\s*(?:```|[-*]|\d+\.)\s*/.test(lines[i])) {
       para.push(lines[i]);
       i++;
     }
@@ -682,8 +698,8 @@ export default function DocsAskDrawer({
           void ask(input);
         }}
       >
-        <input
-          type="text"
+        <textarea
+          rows={1}
           value={input}
           maxLength={config.maxInputChars}
           placeholder={
@@ -693,7 +709,18 @@ export default function DocsAskDrawer({
                 ? 'Complete check above...'
                 : `Ask ${config.assistantName} about ${serviceName}...`
           }
-          onChange={(e) => setInput(e.target.value)}
+          onChange={(e) => {
+            setInput(e.target.value);
+            e.target.style.height = 'auto';
+            e.target.style.height = `${Math.min(e.target.scrollHeight, 120)}px`;
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              void ask(input);
+              e.currentTarget.style.height = 'auto';
+            }
+          }}
           disabled={busy || !config.enabled}
         />
         {busy ? (

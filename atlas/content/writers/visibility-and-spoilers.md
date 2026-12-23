@@ -1,3 +1,7 @@
+---
+description: "Separate canon authority from spoiler visibility levels in Atlas so drafts, secrets, and public lore stay cleanly scoped."
+---
+
 # Visibility & Spoilers
 
 Not everything in a workspace should be visible to everyone at the same time. Atlas separates **authority** (is it canon?) from **visibility** (who is allowed to see it?).

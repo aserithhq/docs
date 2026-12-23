@@ -1,3 +1,7 @@
+---
+description: "Model partial-order world history separately from story beat order in Atlas to keep complex timelines and flashbacks consistent."
+---
+
 # Chronology & Stories
 
 Stories rarely happen in strict chronological order. Atlas separates **when an event happened in history** from **when a beat appears in a story**.

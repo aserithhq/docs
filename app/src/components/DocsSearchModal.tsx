@@ -5,6 +5,23 @@ import { useRouter } from 'next/navigation';
 import { MdSearch } from 'react-icons/md';
 import { searchStaticIndex, type StaticSearchEntry } from '@/lib/search';
 
+function highlightTerms(text: string, query: string): React.ReactNode {
+  const terms = [...new Set(query.trim().toLowerCase().split(/\s+/).filter((t) => t.length >= 2))].slice(0, 5);
+  if (!terms.length || !text) return text;
+  const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const rx = new RegExp(`(${escaped.join('|')})`, 'gi');
+  const parts = text.split(rx);
+  return parts.map((part, i) =>
+    i % 2 === 1 ? (
+      <mark key={i} className="ds-search-mark">
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  );
+}
+
 let cachedIndex: StaticSearchEntry[] | null = null;
 let indexPromise: Promise<StaticSearchEntry[]> | null = null;
 
@@ -58,13 +75,26 @@ export default function DocsSearchModal({
   }, [open, onClose]);
 
   const filter = scope === 'current' && currentService ? currentService : 'all';
+  const trimmedQuery = query.trim();
   const results = useMemo(
-    () => (query.trim() ? searchStaticIndex(query, entries, filter, 12) : []),
-    [query, entries, filter],
+    () => (trimmedQuery ? searchStaticIndex(trimmedQuery, entries, filter, 12) : []),
+    [trimmedQuery, entries, filter],
   );
+  const suggested = useMemo(() => {
+    const pool = filter === 'all' ? entries : entries.filter((e) => e.service === filter);
+    return pool.slice(0, 6);
+  }, [entries, filter]);
 
   if (!open) return null;
-  const safeIdx = Math.min(activeIdx, Math.max(0, results.length - 1));
+  const activeList = trimmedQuery ? results : suggested.map((s) => ({
+    service: s.service,
+    serviceName: s.serviceName,
+    url: s.url,
+    title: s.title,
+    heading: null as string | null,
+    snippet: s.description,
+  }));
+  const safeIdx = Math.min(activeIdx, Math.max(0, activeList.length - 1));
 
   const go = (url: string) => {
     onClose();
@@ -95,15 +125,15 @@ export default function DocsSearchModal({
               setActiveIdx(0);
             }}
             onKeyDown={(e) => {
-              if (e.key === 'ArrowDown' && results.length) {
+              if (e.key === 'ArrowDown' && activeList.length) {
                 e.preventDefault();
-                setActiveIdx((i) => Math.min(results.length - 1, i + 1));
-              } else if (e.key === 'ArrowUp' && results.length) {
+                setActiveIdx((i) => Math.min(activeList.length - 1, i + 1));
+              } else if (e.key === 'ArrowUp' && activeList.length) {
                 e.preventDefault();
                 setActiveIdx((i) => Math.max(0, i - 1));
-              } else if (e.key === 'Enter' && results[safeIdx]) {
+              } else if (e.key === 'Enter' && activeList[safeIdx]) {
                 e.preventDefault();
-                go(results[safeIdx].url);
+                go(activeList[safeIdx].url);
               }
             }}
           />
@@ -130,16 +160,19 @@ export default function DocsSearchModal({
         )}
 
         <div className="ds-search-list" role="listbox">
-          {!query.trim() && (
+          {!trimmedQuery && activeList.length > 0 && (
+            <p className="ds-search-label">Quick jump</p>
+          )}
+          {!trimmedQuery && activeList.length === 0 && (
             <p className="ds-search-empty">Type to search guides, commands, and reference pages.</p>
           )}
-          {query.trim() && results.length === 0 && (
+          {trimmedQuery && results.length === 0 && (
             <p className="ds-search-empty">
-              No matches for &ldquo;{query.trim()}&rdquo;
+              No matches for &ldquo;{trimmedQuery}&rdquo;
               {scope === 'current' && currentService ? ' in this product. Try "All products".' : '.'}
             </p>
           )}
-          {results.map((hit, i) => (
+          {activeList.map((hit, i) => (
             <button
               key={`${hit.service}:${hit.url}`}
               type="button"
@@ -150,11 +183,11 @@ export default function DocsSearchModal({
               onClick={() => go(hit.url)}
             >
               <div className="ds-search-item-top">
-                <b>{hit.title}</b>
+                <b>{highlightTerms(hit.title, trimmedQuery)}</b>
                 {filter === 'all' && <span className="ds-badge">{hit.serviceName}</span>}
               </div>
-              {hit.heading && <small className="ds-search-heading">{hit.heading}</small>}
-              {hit.snippet && <small className="ds-search-snippet">{hit.snippet}</small>}
+              {hit.heading && <small className="ds-search-heading">{highlightTerms(hit.heading, trimmedQuery)}</small>}
+              {hit.snippet && <small className="ds-search-snippet">{highlightTerms(hit.snippet, trimmedQuery)}</small>}
             </button>
           ))}
         </div>

@@ -1,3 +1,7 @@
+---
+description: "Explore Aserith lookup, translation, image, and server inspection slash commands available across Discord servers and DMs."
+---
+
 # Entertainment & Utilities
 
 Quick lookup, translation, image, and server inspection commands.

@@ -1,3 +1,7 @@
+---
+description: "Protect Discord servers in real time with Aserith AutoMod rules for messages, spam, links, and nicknames with visual rule graphs."
+---
+
 # AutoMod
 
 Aserith's AutoMod evaluates messages and nickname updates in real time. Configure it in [`/mod`](/docs/reference/commands) (`automod`) or **Dashboard → AutoMod** (`/dashboard/<id>/automod`).

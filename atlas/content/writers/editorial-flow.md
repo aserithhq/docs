@@ -1,3 +1,7 @@
+---
+description: "Review every canon update safely through Atlas draft change sets, revision history, and explicit approval workflows."
+---
+
 # Editorial Flow
 
 In Atlas, approved canon is never overwritten directly. Every change goes through a **draft change set** first.

@@ -81,24 +81,30 @@ export default function PageFeedback({ service, title }: { service: string; titl
   return (
     <div className="ds-feedback">
       <div className="ds-feedback-row">
-        <span>Was this page helpful?</span>
+        <span>
+          {sentiment === 'yes' && !open
+            ? 'Glad this page helped.'
+            : 'Was this page helpful?'}
+        </span>
         <div className="ds-feedback-actions">
           <button
             type="button"
             className={`ds-fb-btn${sentiment === 'yes' ? ' active' : ''}`}
-            onClick={() => { setSentiment('yes'); setOpen(true); }}
+            aria-pressed={sentiment === 'yes'}
+            onClick={() => { setSentiment('yes'); setOpen(false); }}
           >
             Yes
           </button>
           <button
             type="button"
             className={`ds-fb-btn${sentiment === 'no' ? ' active' : ''}`}
+            aria-pressed={sentiment === 'no'}
             onClick={() => { setSentiment('no'); setOpen(true); }}
           >
             No
           </button>
           <button type="button" className="ds-fb-link" onClick={() => setOpen((v) => !v)}>
-            {open ? 'Hide form' : 'Report an issue'}
+            {open ? 'Hide form' : sentiment === 'yes' ? 'Add a note' : 'Report an issue'}
           </button>
         </div>
       </div>
@@ -111,7 +117,11 @@ export default function PageFeedback({ service, title }: { service: string; titl
             minLength={10}
             maxLength={2000}
             required
-            placeholder="Tell us what helped, what was confusing, or what is outdated..."
+            placeholder={
+              sentiment === 'no'
+                ? 'What was confusing, missing, or outdated on this page?'
+                : 'Share what helped or suggest an improvement...'
+            }
             rows={3}
           />
           <div className="ds-feedback-foot">

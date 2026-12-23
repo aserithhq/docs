@@ -1,3 +1,7 @@
+---
+description: "Build an engaging Discord economy with Aserith Coins, customizable item shops, rotating quests, and unified server reward actions."
+---
+
 # Economy, Shop & Quests
 
 Run a server currency (**Aserith Coins**) with a usable item shop, rotating **Aserith Quests**, and unified rewards across your server.

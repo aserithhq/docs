@@ -1,3 +1,7 @@
+---
+description: "Switch between TradingView charts and Aserith AI View with automatic support, resistance, liquidity zones, order book, and indicators."
+---
+
 # Charts, Order Book & Indicators
 
 Switch between **TV** (the standard TradingView chart) and **AI View** (a fast chart with automatic support/resistance, liquidity zones, and Eiryn trade setups).

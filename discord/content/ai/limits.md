@@ -1,3 +1,7 @@
+---
+description: "Monitor server and personal AI usage meters, remaining allowances, reset schedules, and fair-use rules in the Aserith dashboard."
+---
+
 # Usage Limits & Fair Use
 
 Open your server’s dashboard and choose **AI Settings → Usage** to see server AI usage meters, remaining allowance, reset times, and recent requests. You can also view usage in **Chat Settings → Usage**.

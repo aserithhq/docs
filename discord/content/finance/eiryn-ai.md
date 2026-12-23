@@ -1,3 +1,7 @@
+---
+description: "See how Eiryn Finance AI grounds trade analysis in live indicators, derivatives data, and verified news feeds instead of guessing numbers."
+---
+
 # How Eiryn Finance AI Works
 
 **Eiryn** combines verified market calculations with live news and derivatives data. Instead of guessing numbers, Aserith calculates indicators (RSI, ATR, support/resistance, risk-to-reward, liquidation zones, and order book walls) first, and Eiryn interprets those verified results for you.

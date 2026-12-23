@@ -44,6 +44,15 @@ test('rewriteTreeUrls, trailTo, and neighbours agree across services', () => {
   assert.equal(nb.next?.url, '/atlas/writers/model');
 });
 
+test('extractDescription strips tables and headings and breaks on word boundaries', () => {
+  const md = '# Top Features\n\n| Col A | Col B |\n|---|---|\n| Foo | Bar |\n\nAserith helps Discord servers automate moderation, support tickets, music playback, economy quests, and AI-assisted workflows from one clean dashboard without installing six separate bots.';
+  const desc = extractDescription(md);
+  assert.ok(!desc.includes('Col A'));
+  assert.ok(!desc.includes('Top Features'));
+  assert.ok(desc.endsWith('...'));
+  assert.ok(desc.length <= 160);
+});
+
 test('searchStaticIndex scopes to current service or searches globally', () => {
   const entries = [
     {

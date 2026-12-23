@@ -1,8 +1,8 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Inter } from 'next/font/google';
 import 'katex/dist/katex.min.css';
 import './globals.css';
-import { SITE_NAME, SITE_URL } from '@/lib/seo';
+import { OG_IMAGE_DEFAULT, SITE_NAME, SITE_URL } from '@/lib/seo';
 
 const display = Cormorant_Garamond({
   subsets: ['latin'],
@@ -15,6 +15,11 @@ const sans = Inter({
   variable: '--font-sans',
 });
 
+export const viewport: Viewport = {
+  themeColor: '#07080e',
+  colorScheme: 'dark',
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -22,11 +27,23 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: 'Official multi-service documentation hub for Aserith for Discord, Atlas, and upcoming Aserith tools.',
-  icons: { icon: '/brand/aserith-icon.png' },
+  manifest: '/manifest.webmanifest',
+  icons: {
+    icon: [
+      { url: '/brand/aserith-mark.svg', type: 'image/svg+xml' },
+      { url: '/brand/aserith-icon.png', type: 'image/png', sizes: '512x512' },
+    ],
+    apple: [{ url: '/brand/aserith-icon.png', sizes: '512x512' }],
+  },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
     locale: 'en_US',
+    images: [{ url: `${SITE_URL}${OG_IMAGE_DEFAULT}`, width: 1200, height: 630, alt: SITE_NAME }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [`${SITE_URL}${OG_IMAGE_DEFAULT}`],
   },
 };
 

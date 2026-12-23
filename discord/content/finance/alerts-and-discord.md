@@ -1,3 +1,7 @@
+---
+description: "Set up real-time price and signal alerts delivered by Discord DM or server channel using /finance or the web terminal."
+---
+
 # Alerts, Server Feeds & Discord Commands
 
 ## Price & Signal Alerts (DMs & Server Channels)

@@ -1,3 +1,7 @@
+---
+description: "Configure personalized Discord welcome and farewell messages, embeds, and Canvas cards using /configure or Dashboard Greetings."
+---
+
 # Welcome & Farewell Greetings
 
 Greet arriving members and log departures in [`/configure`](/docs/reference/commands) (`welcome`, `farewell`) or **Dashboard → Onboarding & XP → Greetings** (`/dashboard/<id>/onboarding`).

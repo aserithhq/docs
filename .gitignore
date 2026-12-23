@@ -12,6 +12,7 @@ app/.env.*
 app/tsconfig.tsbuildinfo
 app/public/assets/
 app/public/search-index.json
+app/public/lastmod.json
 app/public/sitemap.xml
 app/public/robots.txt
 app/public/llms.txt

@@ -1,3 +1,7 @@
+---
+description: "Compare Random and Lucky Draw winner selection modes for Discord giveaways created via /giveaway or the Aserith dashboard."
+---
+
 # Winner Modes & Lucky Draw
 
 Choose how winners are selected when creating a giveaway in [`/giveaway`](/docs/reference/commands) or `/dashboard/<id>/giveaway`.

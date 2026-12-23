@@ -1,3 +1,7 @@
+---
+description: "Export, import, and roll back Aserith server settings with revision history and backup files from Dashboard Plan & Backup."
+---
+
 # Settings Backup & Revisions
 
 Back up, transfer, and roll back server settings from **Dashboard → Plan & Backup** (`/dashboard/<id>/insights`).

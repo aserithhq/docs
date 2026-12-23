@@ -1,3 +1,7 @@
+---
+description: "Control Discord voice playback, browse charts and catalogs, view synced lyrics, and manage personal playlists from the Web DJ at /music."
+---
+
 # Web DJ & Personal Playlists
 
 The standalone **Aserith Player** Web DJ at `/music` lets you control server playback, browse charts and catalogs, watch synced lyrics, and play your personal playlists from any browser.

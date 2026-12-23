@@ -1,3 +1,7 @@
+---
+description: "Set up Discord auto responses, starboard highlights, and live server stat counters from /configure or the Aserith dashboard."
+---
+
 # Auto Response, Starboard & Counters
 
 ## Auto Response

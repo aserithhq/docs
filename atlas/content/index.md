@@ -1,3 +1,7 @@
+---
+description: "Official Atlas documentation: open-source worldbuilding, narrative chronology, lore model, MCP OAuth 2.1 integration, and self-hosting."
+---
+
 # Atlas Documentation
 
 Atlas is an open-source worldbuilding, chronology, and lore engine. It helps story writers keep track of what is true in a world, what characters believe, and when the audience finds out.

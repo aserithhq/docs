@@ -1,3 +1,7 @@
+---
+description: "Plan hangouts, game nights, and watch parties with Aserith Together using reusable templates, invites, and availability grids."
+---
+
 # Group Plans & Scheduling
 
 **Aserith Together** helps small groups plan hangouts, game nights, study sessions, and watch parties across Discord and `/together`.

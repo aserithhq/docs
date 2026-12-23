@@ -1,3 +1,7 @@
+---
+description: "Terms of Service governing access to and use of the hosted Atlas worldbuilding platform operated by Aserith."
+---
+
 # Terms of Service
 
 Last updated: December 15, 2026

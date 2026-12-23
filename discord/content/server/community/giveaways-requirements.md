@@ -1,3 +1,7 @@
+---
+description: "Add role, level, account age, and activity entry requirements to keep Discord giveaways fair and eligible members rewarded."
+---
+
 # Entry Requirements
 
 Gate giveaway entries so only eligible members can join. Configure requirements when creating or editing a giveaway in [`/giveaway`](/docs/reference/commands) or `/dashboard/<id>/giveaway`.
