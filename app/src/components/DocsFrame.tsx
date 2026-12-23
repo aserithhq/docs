@@ -26,7 +26,14 @@ export default function DocsFrame({
   const [navOpen, setNavOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [askOpen, setAskOpen] = useState(false);
+  const [askOpen, setAskOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    try { return window.sessionStorage.getItem('aserith-docs-ai-open') === '1'; } catch { return false; }
+  });
+
+  useEffect(() => {
+    try { window.sessionStorage.setItem('aserith-docs-ai-open', askOpen ? '1' : '0'); } catch { /* ignore */ }
+  }, [askOpen]);
 
   const trail = trailTo(currentService.slug, tree, pathname);
 
@@ -144,6 +151,7 @@ export default function DocsFrame({
             service={currentService.slug}
             serviceName={currentService.shortName}
             currentPath={pathname}
+            currentTitle={trail?.page.title}
           />
         </div>
       </div>
