@@ -11,7 +11,7 @@ export const metadata: Metadata = buildMetadata({
   path: '/',
   title: 'Aserith Docs · Multi-Service Documentation Hub',
   description: 'Documentation, setup guides, command references, and self-hosting manuals for Aserith for Discord, Atlas, and other Aserith products.',
-  keywords: ['Aserith documentation', 'Aserith Discord bot docs', 'Atlas worldbuilding docs', 'ChilledChino docs'],
+  keywords: ['Aserith documentation', 'Aserith Discord bot docs', 'Atlas worldbuilding docs'],
   type: 'website',
 });
 
