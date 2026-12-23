@@ -1,0 +1,3 @@
+# Redirect legacy /docs/* URLs to the default service (discord)
+/docs /discord 301
+/docs/* /discord/:splat 301

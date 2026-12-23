@@ -16,6 +16,38 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SLUG_RE = re.compile(r"^[a-zA-Z0-9_-]{1,64}(?:/[a-zA-Z0-9_-]{1,64}){0,3}$")
+URL_RE = re.compile(r"^/docs(?:/[a-zA-Z0-9_-]{1,64}){0,4}$")
+
+
+def validate_services_manifest() -> None:
+    manifest_path = ROOT / "services.json"
+    if not manifest_path.exists():
+        return
+    data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    services = data.get("services")
+    if not isinstance(services, list) or not services:
+        raise SystemExit("services.json: 'services' must be a non-empty list")
+    seen: set[str] = set()
+    for svc in services:
+        slug = svc.get("slug", "")
+        content_path = svc.get("contentPath", "")
+        if not SLUG_RE.match(slug) or "/" in slug:
+            raise SystemExit(f"services.json: invalid service slug '{slug}'")
+        if slug in seen:
+            raise SystemExit(f"services.json: duplicate service slug '{slug}'")
+        seen.add(slug)
+        content_dir = ROOT / content_path / "content"
+        if not content_dir.is_dir():
+            raise SystemExit(f"services.json: missing content directory for '{slug}': {content_dir}")
+        dyn = svc.get("dynamicSource")
+        if dyn is not None:
+            for forbidden in ("url", "baseUrl", "internalUrl", "token"):
+                if forbidden in dyn:
+                    raise SystemExit(
+                        f"services.json: service '{slug}' dynamicSource must not contain raw '{forbidden}'; use envKey/tokenEnvKey"
+                    )
+    print(f"services.json: {len(services)} service(s) valid")
 
 
 def url_for(content_dir: Path, md: Path) -> str:
@@ -64,6 +96,8 @@ def generate_for_app(app_dir: Path) -> None:
 
     for md in pages:
         url = url_for(content_dir, md)
+        if not URL_RE.match(url):
+            raise SystemExit(f"{app_dir.name}: invalid doc url '{url}' from {md}")
         if url in have:
             continue
         page = {"type": "page", "name": title_for(md), "url": url}
@@ -86,6 +120,7 @@ def generate_for_app(app_dir: Path) -> None:
 
 
 def main() -> None:
+    validate_services_manifest()
     for app_dir in sorted(p for p in ROOT.iterdir() if p.is_dir() and (p / "content").is_dir()):
         generate_for_app(app_dir)
 

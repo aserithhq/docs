@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "brand": "Aserith",
+  "docsOrigin": "https://docs.aserith.com",
+  "services": [
+    {
+      "slug": "discord",
+      "name": "Aserith for Discord",
+      "shortName": "Discord",
+      "tagline": "AI Discord bot, Support Desk, AutoMod, Music, Finance, and web workspace.",
+      "description": "Official documentation for Aserith for Discord (formerly ChilledChino): commands, permissions, dashboard modules, Eiryn AI, Support Desk, AutoMod, Music, Finance terminal, and personal utilities.",
+      "contentPath": "discord",
+      "default": true,
+      "appUrl": "https://chilledchino.com",
+      "repoUrl": "https://github.com/aserithhq/docs/tree/master/discord",
+      "keywords": [
+        "Aserith Discord bot",
+        "ChilledChino",
+        "Discord AI bot",
+        "Discord moderation bot",
+        "Discord music bot",
+        "Discord support desk",
+        "Eiryn AI"
+      ],
+      "quickLinks": [
+        { "label": "Getting Started", "path": "/getting-started" },
+        { "label": "Top Features", "path": "/top-features" },
+        { "label": "Commands", "path": "/reference/commands" },
+        { "label": "Pricing & Limits", "path": "/reference/pricing" }
+      ],
+      "dynamicSource": {
+        "envKey": "DISCORD_DOCS_INTERNAL_URL",
+        "tokenEnvKey": "DISCORD_DOCS_SERVICE_TOKEN",
+        "kind": "chino_generated_v1",
+        "ttlSeconds": 300,
+        "mergeFolder": "Reference",
+        "dataEndpoints": ["commands", "changelog"]
+      }
+    },
+    {
+      "slug": "atlas",
+      "name": "Atlas",
+      "shortName": "Atlas",
+      "tagline": "Versioned worldbuilding, narrative chronology, and lore engine.",
+      "description": "Official documentation for Atlas: canon vs. draft editorial workflows, timeline graphs, character beliefs and revelations, remote MCP integration, and Docker self-hosting.",
+      "contentPath": "atlas",
+      "appUrl": "https://atlas.aserith.com",
+      "repoUrl": "https://github.com/aserithhq/docs/tree/master/atlas",
+      "keywords": [
+        "Atlas worldbuilding",
+        "narrative chronology",
+        "lore engine",
+        "story bible software",
+        "self-hosted worldbuilding",
+        "canon workflow"
+      ],
+      "quickLinks": [
+        { "label": "Getting Started", "path": "/writers/getting-started" },
+        { "label": "Lore Model", "path": "/writers/lore-model" },
+        { "label": "Story Example", "path": "/writers/story-example" },
+        { "label": "Self-Hosting", "path": "/hosting/self-hosting" }
+      ]
+    }
+  ]
+}

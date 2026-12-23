@@ -1,3 +1,18 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Docs frontend build artifacts & local env
+app/node_modules/
+app/.next/
+app/out/
+app/.env
+app/.env.*
+!app/.env.example
+app/tsconfig.tsbuildinfo
+app/public/assets/
+app/public/search-index.json
+app/public/sitemap.xml
+app/public/robots.txt
+app/public/llms.txt
+app/public/llms-full.txt

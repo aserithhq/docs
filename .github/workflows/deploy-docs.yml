@@ -1,0 +1,72 @@
+name: Build & Deploy Docs
+
+on:
+  push:
+    branches: [master, v2]
+    paths:
+      - "app/**"
+      - "services.json"
+      - "*/content/**"
+      - "*/navigation.json"
+      - "*/images/**"
+      - ".github/workflows/deploy-docs.yml"
+  workflow_dispatch:
+    inputs:
+      service:
+        description: Service that triggered the rebuild (e.g. discord, atlas, all)
+        required: false
+        default: all
+      reason:
+        description: Short reason for the rebuild
+        required: false
+        default: manual
+
+concurrency:
+  group: docs-deploy
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    env:
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://docs.aserith.com' }}
+      NEXT_PUBLIC_CORE_API_URL: ${{ vars.NEXT_PUBLIC_CORE_API_URL || 'https://api.aserith.com/core' }}
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '' }}
+      CORE_API_BUILD_URL: ${{ vars.CORE_API_BUILD_URL || 'https://api.aserith.com/core' }}
+      DOCS_LOCAL_DIR: ..
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & unit tests
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Build static export (bakes static markdown + dynamic reference pages)
+        run: npm run build
+
+      - name: Deploy app/out to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy out --project-name=${{ vars.CF_PAGES_PROJECT || 'aserith-docs' }}
+          workingDirectory: app

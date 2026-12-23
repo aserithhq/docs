@@ -17,6 +17,8 @@ Each top-level folder is one app with its own `content/` tree and generated `nav
 
 ```text
 docs/
+├── services.json         public product manifest for the docs site & core backend
+├── app/                  Next.js static multi-service docs site (Cloudflare Pages)
 ├── discord/
 │   ├── navigation.json   sidebar tree (page / folder nodes)
 │   ├── changelog.json    release notes
@@ -26,7 +28,7 @@ docs/
 │   ├── navigation.json
 │   └── content/
 └── scripts/
-    └── gen_nav.py        regenerates <app>/navigation.json
+    └── gen_nav.py        validates services.json and regenerates <app>/navigation.json
 ```
 
 ## Navigation
