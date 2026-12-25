@@ -6,6 +6,7 @@ import { flattenPages } from '@/lib/tree';
 import { buildMetadata, hubJsonLd } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
 import HubSearchTrigger from '@/components/HubSearchTrigger';
+import ThemeToggle from '@/components/ThemeToggle';
 
 export const metadata: Metadata = buildMetadata({
   path: '/',
@@ -44,10 +45,10 @@ const POPULAR_SLUGS: { service: string; slug: string; note: string }[] = [
   { service: 'atlas', slug: 'writers/lore-model', note: 'Separate canon facts, beliefs, and audience revelations.' },
   { service: 'atlas', slug: 'writers/editorial-flow', note: 'Draft change sets, review history, and canon locking.' },
   { service: 'atlas', slug: 'hosting/self-hosting', note: 'Deploy Atlas with Docker Compose on your own server.' },
-  { service: 'docker-bao', slug: 'getting-started/quick-start', note: 'Inject OpenBao secrets into Compose with zero .env files.' },
-  { service: 'docker-bao', slug: 'guides/diff-and-push', note: 'Compare local .env files and sync one-way with CAS.' },
-  { service: 'docker-bao', slug: 'guides/auth-methods', note: 'AppRole, JWT, browser OIDC, userpass, LDAP, and keyring.' },
-  { service: 'docker-bao', slug: 'guides/rich-paths-and-secret-files', note: 'Version pinning, optional paths, and /dev/shm mounts.' },
+  { service: 'docker-bao', slug: 'getting-started', note: 'Install, learn OpenBao basics, and run your first stack with zero .env files.' },
+  { service: 'docker-bao', slug: 'configuration', note: 'Full x-openbao reference, rich paths, /dev/shm mounts, HA, and mTLS.' },
+  { service: 'docker-bao', slug: 'auth-methods', note: 'AppRole, JWT, browser OIDC, userpass, LDAP, and OS keyring.' },
+  { service: 'docker-bao', slug: 'diff-and-push', note: 'Compare local .env files and sync one-way with CAS.' },
 ];
 
 export default async function HubPage() {
@@ -92,6 +93,7 @@ export default async function HubPage() {
               <a href="https://aserith.com">aserith.com</a>
               <a href="https://aserith.com/contact">Contact</a>
               <a href="https://github.com/aserithhq/docs" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <ThemeToggle />
             </nav>
           </header>
 
@@ -131,7 +133,7 @@ export default async function HubPage() {
                     <div className="ds-hub-card-head">
                       <div className="ds-hub-card-title">
                         {visual && (
-                          <img src={visual.mark} alt="" width={22} height={22} className="ds-hub-card-mark" />
+                          <img src={visual.mark} alt="" width={22} height={22} className="ds-hub-card-mark" data-mark={svc.slug} />
                         )}
                         <h2>
                           <Link href={`/${svc.slug}`}>{svc.name}</Link>

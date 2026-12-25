@@ -78,10 +78,10 @@
         "in-memory secrets injection"
       ],
       "quickLinks": [
-        { "label": "Installation", "path": "/getting-started/installation" },
-        { "label": "Quick Start", "path": "/getting-started/quick-start" },
-        { "label": "x-openbao Config", "path": "/guides/compose-config" },
-        { "label": "Diff & Push", "path": "/guides/diff-and-push" }
+        { "label": "Getting Started", "path": "/getting-started" },
+        { "label": "Configuration", "path": "/configuration" },
+        { "label": "Auth Methods", "path": "/auth-methods" },
+        { "label": "Diff & Push", "path": "/diff-and-push" }
       ]
     }
   ]

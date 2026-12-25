@@ -29,7 +29,7 @@ Invoke as a Docker CLI plugin (`docker bao <command>`) or standalone (`docker-ba
 | `--env-file <PATH>` | none | Pass an alternate environment file to `docker compose`. |
 
 ### `version`
-Prints the installed `docker-bao` version (e.g. `docker-bao 0.3.3`).
+Prints the installed `docker-bao` version.
 
 ### `login`
 Authenticates a human user and stores the minted token in the OS keyring by default. Does not require a Compose file if `--addr` or `BAO_ADDR` is passed.
@@ -202,17 +202,18 @@ If `wrap_token: true` is set, the file can use either `BAO_SECRET_ID` or `BAO_WR
 - **Windows hidden prompts:** `termios` echo suppression is Unix-only; set `$env:BAO_TOKEN` / `$env:BAO_PASSWORD` on Windows.
 - **OS keyring on headless Linux:** `secret-tool` needs libsecret / D-Bus (use AppRole on servers).
 
-### Honest testing status (`v0.3.3`)
+### Honest testing status
 
 | Area | Status | Notes |
 |---|---|---|
 | CI (`fmt`, `clippy -D warnings`, `test --locked`, `build --release --locked`) | Verified | Passing on `ubuntu-latest` and `windows-latest`. |
 | 5-target release builds + `SHA256SUMS.txt` | Verified | Linux x64/arm64 (musl), macOS x64/arm64, Windows x64. |
 | Production OpenBao (`2.7.4`) AppRole + `check` + `config` + `up -d` | Verified live | Running in production for `core-gateway` (33 keys) and `atlas` (`server` 27 keys, `web` isolated to `ORIGIN`). |
+| HashiCorp Vault (`2.2.3`) AppRole + `wrap_token` + `userpass` + KV v1/v2 + `push`/`diff` + `secret_files` | Verified live | 20/20 smoke checks passed against `hashicorp/vault:latest` dev container (version pinning, `$` chars, isolation, CAS push, `--prune`, drift exit `2`, `/dev/shm` `0400` cleanup). |
 | `diff`, `--env-example`, `--skip`, `--strict`, `--json`, `--strict-perms` | Verified live | Real OpenBao + real binary (exit codes `0`, `1`, `2`, zero value leaks). |
 | Special chars (`$`, `\n`, `=`, unicode, `""`) in container | Verified live | `printenv DOLLAR` returned exact `a$b$$c`. |
 | `secret_files` (`/dev/shm`, `0400`, base64, cleanup, preview) | Verified live | Tested end-to-end inside Alpine on Linux. |
-| Error message audit (`v0.3.3`) | Verified live | Sampled `login`, `--service typo`, `push`, `check` without Compose file. |
+| Error message audit | Verified live | Sampled `login`, `--service typo`, `push`, `check` without Compose file. |
 | `push` (dry-run, CAS merge, `--prune`, `--no-cas`, `--prompt-missing`) | Mock-verified | Local HTTP mock with real binary; live writes skipped on prod secrets. |
 | HA failover, retries + `Retry-After`, `403` no-retry + revoke | Mock-verified | Local HTTP mock with real binary. |
 | `wrap_token`, JWT, `userpass`, `ldap`, headers, OIDC loopback + CSRF | Mock-verified | Local HTTP mock; live Entra ID browser login pending on macOS/Windows. |

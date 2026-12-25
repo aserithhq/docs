@@ -7,6 +7,7 @@ import { MdChevronRight, MdClose, MdKeyboardDoubleArrowLeft, MdMenu, MdSearch } 
 import ServiceSwitcher from './ServiceSwitcher';
 import DocsSearchModal from './DocsSearchModal';
 import DocsAskDrawer from './DocsAskDrawer';
+import ThemeToggle from './ThemeToggle';
 import { normalizePath, trailTo } from '@/lib/tree';
 import { scrollToDocHeading } from '@/lib/hash';
 import type { DocsNode, DocsTree, ServiceManifestEntry } from '@/lib/types';
@@ -152,6 +153,7 @@ export default function DocsFrame({
             >
               Ask AI
             </button>
+            <ThemeToggle />
           </div>
         </header>
 

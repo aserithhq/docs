@@ -81,3 +81,66 @@ test('searchStaticIndex scopes to current service or searches globally', () => {
   const global = searchStaticIndex('getting started', entries, 'all');
   assert.equal(global.length, 2);
 });
+
+test('searchStaticIndex supports typos, prefixes, word boundaries, OR fallback, and clean snippets', () => {
+  const entries = [
+    {
+      service: 'docker-bao',
+      serviceName: 'docker-bao',
+      slug: 'auth-methods',
+      url: '/docker-bao/auth-methods',
+      title: 'Auth Methods',
+      description: 'AppRole, JWT, and OIDC auth for OpenBao',
+      sections: [
+        {
+          heading: 'AppRole login',
+          anchor: 'approle-login',
+          body: 'Use AppRole with short-lived tokens for OpenBao servers. Call the HTTP api endpoint with X-Vault-Token for authentication and automatic revocation.',
+        },
+        {
+          heading: 'Rapid troubleshooting',
+          anchor: 'rapid',
+          body: 'This section discusses rapid iteration and capacity limits rather than the endpoint itself.',
+        },
+      ],
+    },
+    {
+      service: 'docker-bao',
+      serviceName: 'docker-bao',
+      slug: 'configuration',
+      url: '/docker-bao/configuration',
+      title: 'Configuration',
+      description: 'x-openbao Compose config reference',
+      sections: [
+        {
+          heading: 'Complete example',
+          anchor: 'complete-example',
+          body: 'Long prose '.repeat(30) + 'secret injection keeps your credentials completely off persistent disk storage inside Docker Compose containers.',
+        },
+      ],
+    },
+  ];
+
+  // Typo tolerance: "openboa" -> OpenBao, "approl" -> AppRole
+  assert.equal(searchStaticIndex('openboa', entries, 'all')[0]?.slug, 'auth-methods');
+  assert.equal(searchStaticIndex('approl', entries, 'all')[0]?.anchor, 'approle-login');
+
+  // Prefix matching: "config" -> Configuration
+  assert.equal(searchStaticIndex('config', entries, 'all')[0]?.slug, 'configuration');
+
+  // Word-boundary precision: "api" ranks the section containing exact word "api" above "rapid"
+  assert.equal(searchStaticIndex('api', entries, 'all')[0]?.anchor, 'approle-login');
+
+  // OR fallback when one extra word does not appear anywhere
+  const fallback = searchStaticIndex('openbao kubernetes', entries, 'all');
+  assert.ok(fallback.length >= 1);
+  assert.equal(fallback[0].slug, 'auth-methods');
+
+  // Snippet respects word boundaries (no chopped word directly after leading ellipsis)
+  const longHit = searchStaticIndex('credentials', entries, 'all')[0];
+  assert.ok(longHit.snippet.includes('credentials'));
+  if (longHit.snippet.startsWith('…')) {
+    const firstWord = longHit.snippet.slice(1).split(/\s+/)[0];
+    assert.ok(['Long', 'prose', 'secret', 'injection', 'keeps', 'your', 'credentials'].includes(firstWord), `unexpected partial word: ${firstWord}`);
+  }
+});

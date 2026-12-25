@@ -16,9 +16,14 @@ const sans = Inter({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#07080e',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#07080e' },
+    { media: '(prefers-color-scheme: light)', color: '#f6f7fb' },
+  ],
+  colorScheme: 'dark light',
 };
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('aserith-docs-theme');var r=document.documentElement;if(t==='light'||t==='dark'){r.dataset.theme=t;r.style.colorScheme=t;}else{r.style.colorScheme=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -49,7 +54,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

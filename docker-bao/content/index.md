@@ -31,6 +31,6 @@ If this is your first time here, open **[Getting Started](/docs/getting-started)
 
 ## Current status
 
-- **Latest release:** `v0.3.3`
+- **Releases:** [GitHub Releases](https://github.com/aserithhq/docker-bao/releases)
 - **Repository:** `https://github.com/aserithhq/docker-bao` (open source, MIT license).
-- **Compatibility:** OpenBao (verified live on `2.7.4`) and Vault-compatible HTTP APIs (KV v1 and KV v2).
+- **Compatibility:** OpenBao (verified live on `2.7.4`) and HashiCorp Vault (verified live on `2.2.3`), KV v1 and KV v2.

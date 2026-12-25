@@ -29,8 +29,7 @@ Everything you need to go from zero to a running Docker Compose container readin
 ```bash
 # 1. Download archive and checksums (swap linux-x86_64 for linux-aarch64 on ARM64)
 mkdir -p /tmp/dbao && cd /tmp/dbao
-VER="v0.3.3"
-BASE="https://github.com/aserithhq/docker-bao/releases/download/${VER}"
+BASE="https://github.com/aserithhq/docker-bao/releases/latest/download"
 curl -fsSLO "${BASE}/docker-bao-linux-x86_64.tar.gz"
 curl -fsSLO "${BASE}/SHA256SUMS.txt"
 
@@ -52,8 +51,7 @@ cd ~ && rm -rf /tmp/dbao
 ```bash
 # 1. Download archive and checksums (swap darwin-aarch64 for darwin-x86_64 on Intel Macs)
 mkdir -p /tmp/dbao && cd /tmp/dbao
-VER="v0.3.3"
-BASE="https://github.com/aserithhq/docker-bao/releases/download/${VER}"
+BASE="https://github.com/aserithhq/docker-bao/releases/latest/download"
 curl -fsSLO "${BASE}/docker-bao-darwin-aarch64.tar.gz"
 curl -fsSLO "${BASE}/SHA256SUMS.txt"
 
@@ -73,8 +71,7 @@ cd ~ && rm -rf /tmp/dbao
 # 1. Download archive and checksums
 $tmp = Join-Path $env:TEMP "dbao"
 New-Item -ItemType Directory -Force $tmp | Out-Null
-$ver = "v0.3.3"
-$base = "https://github.com/aserithhq/docker-bao/releases/download/$ver"
+$base = "https://github.com/aserithhq/docker-bao/releases/latest/download"
 Invoke-WebRequest -Uri "$base/docker-bao-windows-x86_64.zip" -OutFile "$tmp\docker-bao-windows-x86_64.zip"
 Invoke-WebRequest -Uri "$base/SHA256SUMS.txt" -OutFile "$tmp\SHA256SUMS.txt"
 
@@ -116,7 +113,7 @@ docker info --format '{{range .ClientInfo.Plugins}}{{if eq .Name "bao"}}{{.Name}
 gh attestation verify docker-bao-linux-x86_64.tar.gz --repo aserithhq/docker-bao
 ```
 
-Expected version output: `docker-bao 0.3.3`. To upgrade later, replace the binary in `~/.docker/cli-plugins/docker-bao` (and `/usr/libexec/docker/cli-plugins/docker-bao` if installed system-wide). You can also invoke it standalone as `docker-bao`.
+Expected version output: `docker-bao <version>`. To upgrade later, re-run the install steps above (and update `/usr/libexec/docker/cli-plugins/docker-bao` if installed system-wide). You can also invoke it standalone as `docker-bao`.
 
 ---
 
