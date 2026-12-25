@@ -9,6 +9,34 @@
     "summary": "Member Verification & Anti-Alt Gate, Community Suggestions & Public Roadmap, Public Site Builder, Server Media Library, AutoMod presets & simulator, Finance Trade Logs, and Discord interaction safety fixes.",
     "changes": [
       {
+        "type": "change",
+        "scope": "bot",
+        "text": "Astral Drift has new HUD and dialogue artwork",
+        "desc": "The minimap, tool slots and conversation panels now share painted silver and blue frames. Reply shortcuts sit beside each choice.",
+        "timestamp": "2026-12-19T21:22:07Z"
+      },
+      {
+        "type": "change",
+        "scope": "bot",
+        "text": "Celestial instruments for Astral Drift",
+        "desc": "Follow your destination on the compass, recognize supplies by their artwork and read Eiryn’s choices beside the scene. The map, journal and menus share the new celestial frames.",
+        "timestamp": "2026-12-19T21:12:07Z"
+      },
+      {
+        "type": "feat",
+        "scope": "bot",
+        "text": "Celestial Map and illustrated cargo in Astral Drift",
+        "desc": "Press N to chart an island and pin a destination on your HUD. Open the journal with J to follow your current objective, or B to inspect supplies and use items.",
+        "timestamp": "2026-12-19T20:44:45Z"
+      },
+      {
+        "type": "fix",
+        "scope": "bot",
+        "text": "Clearer HUD and dialogue in Astral Drift",
+        "desc": "Follow the direction and distance to Eiryn at Starlight Pier. Dialogue and controls fit smaller screens better, and custom radar, journal and cargo shortcuts now work consistently.",
+        "timestamp": "2026-12-19T20:16:57Z"
+      },
+      {
         "type": "feat",
         "scope": "bot",
         "text": "Act Normal! in Arcade",

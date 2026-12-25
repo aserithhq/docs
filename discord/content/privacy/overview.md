@@ -48,12 +48,12 @@ When you talk to Eiryn, your message, recent turns of that conversation, and onl
 | **Images you send to Eiryn** | Never saved | Discarded right after the reply |
 | **Server Knowledge & Memories** | Only channels, forums, docs, or memories an admin explicitly added | Deleted immediately when removed by an admin or if an author opts out |
 
-- **Opt out of AI anytime:** Run `/ai opt-out` in Discord or toggle it in `/me/settings`. Once opted out, Eiryn skips your messages and forum posts everywhere.
+- **Opt out of AI anytime:** Run `/account` in Discord, open **Privacy and AI**, and enable **Opt out of AI** (or toggle it under **AI Choices** in `/me/settings`). Once opted out, Eiryn skips your messages and forum posts everywhere.
 
 ## 4. Voice Recordings
 
-- Recordings require clear channel notice and **everyone can opt out** (`/record opt-out`). Opted-out members are never captured.
-- Audio files are stored privately and auto-deleted after your server's retention window, or deleted immediately by an admin.
+- Recordings require clear channel notice and **everyone can opt out** per server from `/record` (**Settings** -> **Opt-Out of Recordings**) or during an active session (**Control** -> **Opt-Out**). Opted-out members are never captured.
+- Audio files are stored privately in Cloudflare R2 (transcription is off) and auto-deleted after 7 days, or deleted earlier by an admin.
 
 :::details Technical security & infrastructure overview
 
