@@ -313,7 +313,7 @@ html, body {
 }
 
 /* ---- Multi-service docs shell ---- */
-.ds-root { position: fixed; inset: 0; display: flex; padding: 7px; background: hsl(var(--c-bg)); color: hsl(var(--c-text)); overflow: hidden; }
+.ds-root { position: fixed; inset: 0; display: flex; padding: 7px; background: hsl(var(--c-side)); color: hsl(var(--c-text)); overflow: hidden; }
 .ds-nav-wrap { display: flex; flex: none; min-height: 0; }
 .ds-side { width: 260px; flex: 0 0 260px; display: flex; flex-direction: column; background: hsl(var(--c-side)); overflow: hidden; transition: width .28s cubic-bezier(.2,.8,.2,1), flex-basis .28s cubic-bezier(.2,.8,.2,1), opacity .2s; }
 .ds-side.collapsed { width: 0; flex-basis: 0; opacity: 0; pointer-events: none; }
