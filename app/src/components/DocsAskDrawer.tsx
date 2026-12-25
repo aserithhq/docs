@@ -79,6 +79,11 @@ const STARTERS: Record<string, string[]> = {
     'Explain the lore model',
     'How do I self-host Atlas?',
   ],
+  'docker-bao': [
+    'How do I install docker-bao?',
+    'How do diff and push work with CAS?',
+    'How do I mount secret_files in /dev/shm?',
+  ],
 };
 
 function isInternalDocUrl(url: string): boolean {

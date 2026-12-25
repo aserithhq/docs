@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     default: `${SITE_NAME} · Guides & Reference for Aserith Products`,
     template: `%s | ${SITE_NAME}`,
   },
-  description: 'Official multi-service documentation hub for Aserith for Discord, Atlas, and upcoming Aserith tools.',
+  description: 'Official multi-service documentation hub for Aserith for Discord, Atlas, docker-bao, and upcoming Aserith tools.',
   manifest: '/manifest.webmanifest',
   icons: {
     icon: [

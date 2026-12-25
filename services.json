@@ -59,6 +59,30 @@
         { "label": "Story Example", "path": "/writers/story-example" },
         { "label": "Self-Hosting", "path": "/hosting/self-hosting" }
       ]
+    },
+    {
+      "slug": "docker-bao",
+      "name": "docker-bao",
+      "shortName": "docker-bao",
+      "tagline": "In-memory OpenBao and Vault secrets injection for Docker Compose.",
+      "description": "Official documentation for docker-bao: Rust Docker CLI plugin for injecting OpenBao KV v1/v2 secrets into Docker Compose in memory with zero .env files on disk, diff/push with CAS, OIDC/AppRole/JWT auth, and /dev/shm secret_files.",
+      "contentPath": "docker-bao",
+      "appUrl": "https://github.com/aserithhq/docker-bao",
+      "repoUrl": "https://github.com/aserithhq/docker-bao",
+      "keywords": [
+        "docker-bao",
+        "OpenBao Docker Compose",
+        "Vault Docker Compose",
+        "zero env file secrets",
+        "Docker CLI plugin OpenBao",
+        "in-memory secrets injection"
+      ],
+      "quickLinks": [
+        { "label": "Installation", "path": "/getting-started/installation" },
+        { "label": "Quick Start", "path": "/getting-started/quick-start" },
+        { "label": "x-openbao Config", "path": "/guides/compose-config" },
+        { "label": "Diff & Push", "path": "/guides/diff-and-push" }
+      ]
     }
   ]
 }

@@ -1,0 +1,40 @@
+{
+  "name": "Aserith docker-bao Documentation",
+  "children": [
+    {
+      "type": "page",
+      "name": "Overview",
+      "url": "/docs"
+    },
+    {
+      "type": "page",
+      "name": "Getting Started",
+      "url": "/docs/getting-started"
+    },
+    {
+      "type": "page",
+      "name": "Configuration",
+      "url": "/docs/configuration"
+    },
+    {
+      "type": "page",
+      "name": "Auth Methods",
+      "url": "/docs/auth-methods"
+    },
+    {
+      "type": "page",
+      "name": "Diff & Push",
+      "url": "/docs/diff-and-push"
+    },
+    {
+      "type": "page",
+      "name": "CI/CD & Zero-SSH",
+      "url": "/docs/ci-cd"
+    },
+    {
+      "type": "page",
+      "name": "Reference & Troubleshooting",
+      "url": "/docs/reference"
+    }
+  ]
+}

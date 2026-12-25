@@ -10,8 +10,8 @@ import HubSearchTrigger from '@/components/HubSearchTrigger';
 export const metadata: Metadata = buildMetadata({
   path: '/',
   title: 'Aserith Docs · Multi-Service Documentation Hub',
-  description: 'Official documentation, setup guides, command references, and self-hosting manuals for Aserith for Discord, Atlas, and upcoming Aserith products.',
-  keywords: ['Aserith documentation', 'Aserith Discord bot docs', 'Atlas worldbuilding docs'],
+  description: 'Official documentation, setup guides, command references, and self-hosting manuals for Aserith for Discord, Atlas, docker-bao, and upcoming Aserith products.',
+  keywords: ['Aserith documentation', 'Aserith Discord bot docs', 'Atlas worldbuilding docs', 'docker-bao OpenBao docs'],
   type: 'website',
   image: '/og/default.png',
   imageAlt: 'Aserith Docs: Guides and reference for everything Aserith builds',
@@ -28,6 +28,11 @@ const SERVICE_VISUALS: Record<string, { art: string; mark: string; role: string 
     mark: '/brand/atlas-mark.svg',
     role: 'Worldbuilding engine',
   },
+  'docker-bao': {
+    art: '/brand/docker-bao-art.webp',
+    mark: '/brand/docker-bao-mark.svg',
+    role: 'Docker secrets plugin',
+  },
 };
 
 const POPULAR_SLUGS: { service: string; slug: string; note: string }[] = [
@@ -39,6 +44,10 @@ const POPULAR_SLUGS: { service: string; slug: string; note: string }[] = [
   { service: 'atlas', slug: 'writers/lore-model', note: 'Separate canon facts, beliefs, and audience revelations.' },
   { service: 'atlas', slug: 'writers/editorial-flow', note: 'Draft change sets, review history, and canon locking.' },
   { service: 'atlas', slug: 'hosting/self-hosting', note: 'Deploy Atlas with Docker Compose on your own server.' },
+  { service: 'docker-bao', slug: 'getting-started/quick-start', note: 'Inject OpenBao secrets into Compose with zero .env files.' },
+  { service: 'docker-bao', slug: 'guides/diff-and-push', note: 'Compare local .env files and sync one-way with CAS.' },
+  { service: 'docker-bao', slug: 'guides/auth-methods', note: 'AppRole, JWT, browser OIDC, userpass, LDAP, and keyring.' },
+  { service: 'docker-bao', slug: 'guides/rich-paths-and-secret-files', note: 'Version pinning, optional paths, and /dev/shm mounts.' },
 ];
 
 export default async function HubPage() {
@@ -153,7 +162,7 @@ export default async function HubPage() {
             <section className="ds-hub-popular" aria-label="Popular guides">
               <div className="ds-hub-section-head">
                 <h2>Start reading</h2>
-                <p>Common starting points across Discord and Atlas.</p>
+                <p>Common starting points across Discord, Atlas, and docker-bao.</p>
               </div>
               <div className="ds-hub-ledger">
                 {popular.map((item) => (

@@ -6,7 +6,8 @@
 
 <p align="center">
   <a href="https://aserith.com/docs">Aserith Discord Bot</a> ·
-  <a href="https://atlas.aserith.com">Atlas</a>
+  <a href="https://atlas.aserith.com">Atlas</a> ·
+  <a href="https://docs.aserith.com/docker-bao">docker-bao</a>
 </p>
 
 ---
@@ -25,6 +26,9 @@ docs/
 │   ├── content/          markdown, one file per page
 │   └── images/           assets referenced from markdown
 ├── atlas/
+│   ├── navigation.json
+│   └── content/
+├── docker-bao/
 │   ├── navigation.json
 │   └── content/
 └── scripts/
