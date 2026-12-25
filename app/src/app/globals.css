@@ -611,6 +611,19 @@ html, body {
 .docs-prose .docs-cards li > .docs-ref-wrap:first-child > a.docs-ref-link { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 600; color: hsl(var(--c-text)); text-decoration: none; }
 .docs-prose .docs-cards li > a:first-child::after,
 .docs-prose .docs-cards li > .docs-ref-wrap:first-child > a.docs-ref-link::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
+.docs-prose .docs-flow { margin: 0 0 18px; padding: 14px; border-radius: 16px; background: hsl(var(--c-surface-2) / .48); }
+.docs-prose .docs-flow-label { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: hsl(var(--c-faint)); }
+.docs-prose .docs-flow-track { display: flex; align-items: stretch; gap: 10px; }
+.docs-prose .docs-flow-node { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 12px 14px; border-radius: 12px; background: hsl(var(--c-surface)); }
+.docs-prose .docs-flow-title { font-size: 13.5px; font-weight: 600; color: hsl(var(--c-text)); line-height: 1.3; }
+.docs-prose .docs-flow-sub { font-size: 12px; color: hsl(var(--c-sub)); line-height: 1.35; }
+.docs-prose .docs-flow-arrow { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; color: hsl(var(--c-accent-soft)); font-size: 15px; }
+.docs-prose .docs-flow-arrow::before { content: '→'; }
+@media (max-width: 640px) {
+  .docs-prose .docs-flow-track { flex-direction: column; gap: 6px; }
+  .docs-prose .docs-flow-arrow { width: auto; height: 18px; }
+  .docs-prose .docs-flow-arrow::before { content: '↓'; }
+}
 .docs-prose .docs-tabs { margin: 0 0 18px; border-radius: 14px; background: hsl(var(--c-surface) / .75); overflow: hidden; }
 .docs-prose .docs-tabs-bar { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px; background: hsl(var(--c-surface-2) / .55); }
 .docs-prose .docs-tab-btn { padding: 5px 12px; border: 0; border-radius: 9px; background: transparent; color: hsl(var(--c-sub)); font-size: 12.5px; cursor: pointer; }

@@ -6,9 +6,11 @@ description: "Official Meridian documentation: single-binary Rust AI gateway wit
 
 Meridian is a single-binary Rust AI gateway with an embedded SolidJS UI, SQLite WAL storage, and a terminal monitor (`meridian top`). It translates across OpenAI, Anthropic, and Gemini APIs while tracking prompt-cache misses and spend limits without storing prompt text.
 
-```text
-Your app (OpenAI / Anthropic / Gemini) ──► Meridian (:8787) ──► Upstreams (failover, Cache Lab, budgets)
-```
+:::flow
+- Your app | OpenAI, Anthropic, or Gemini SDK
+- Meridian (`:8787`) | Translation, Cache Lab, budgets
+- Upstreams | Failover & zero-log routing
+:::
 
 ## Start here
 

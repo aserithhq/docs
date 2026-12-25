@@ -6,9 +6,11 @@ description: "Official docker-bao documentation: inject OpenBao and HashiCorp Va
 
 `docker-bao` is a single-binary Rust Docker CLI plugin (`docker bao`) that fetches secrets from OpenBao (or HashiCorp Vault) and hands them straight to Docker Compose in memory. No `.env` file is written to disk.
 
-```text
-OpenBao (encrypted store) ──► docker bao up -d ──► Docker Compose (in memory, no .env)
-```
+:::flow
+- OpenBao / Vault | Encrypted secret store
+- `docker bao up -d` | Reads in memory, no `.env`
+- Docker Compose | Injects into containers
+:::
 
 ## Start here
 

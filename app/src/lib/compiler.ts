@@ -16,6 +16,7 @@ const BLOCK_KINDS = new Set([
   'warning',
   'steps',
   'cards',
+  'flow',
   'tabs',
   'discord',
   'demo',
@@ -181,6 +182,7 @@ function buildBlockNode(kind: string, title: string, body: MdNode[]): MdNode {
   }
   if (kind === 'steps') return makeEl('div', { className: ['docs-steps'] }, body);
   if (kind === 'cards') return makeEl('div', { className: ['docs-cards'] }, body);
+  if (kind === 'flow') return buildFlowNode(title, body);
   if (kind === 'tabs') return makeEl('div', { 'data-docs-tabs': 'true', className: ['docs-tabs'] }, splitTabs(body));
   if (kind === 'discord') {
     const embedChildren: MdNode[] = [];
@@ -196,6 +198,43 @@ function buildBlockNode(kind: string, title: string, body: MdNode[]): MdNode {
   }
   if (kind === 'demo') return makeEl('div', { 'data-docs-demo': title || 'verification' }, []);
   return makeEl('div', {}, body);
+}
+
+function buildFlowNode(title: string, body: MdNode[]): MdNode {
+  const items: string[] = [];
+  for (const node of body) {
+    if (node.type === 'list' && node.children?.length) {
+      for (const li of node.children) {
+        const txt = inlineToText(li).trim();
+        if (txt) items.push(txt);
+      }
+    } else {
+      const raw = inlineToText(node).trim();
+      for (const line of raw.split('\n')) {
+        const clean = line.replace(/^[-*]\s+/, '').trim();
+        if (clean) items.push(clean);
+      }
+    }
+  }
+  const nodes: MdNode[] = [];
+  items.forEach((entry, idx) => {
+    if (idx > 0) {
+      nodes.push(makeEl('span', { className: ['docs-flow-arrow'], 'aria-hidden': 'true' }, []));
+    }
+    const [label, ...rest] = entry.split('|');
+    const sub = rest.join('|').trim();
+    const inner: MdNode[] = [makeEl('strong', { className: ['docs-flow-title'] }, [{ type: 'text', value: label.trim() }])];
+    if (sub) {
+      inner.push(makeEl('span', { className: ['docs-flow-sub'] }, [{ type: 'text', value: sub }]));
+    }
+    nodes.push(makeEl('div', { className: ['docs-flow-node'] }, inner));
+  });
+  const children: MdNode[] = [];
+  if (title) {
+    children.push(makeEl('p', { className: ['docs-flow-label'] }, [{ type: 'text', value: title }]));
+  }
+  children.push(makeEl('div', { className: ['docs-flow-track'] }, nodes));
+  return makeEl('figure', { className: ['docs-flow'], role: 'img', 'aria-label': items.map((s) => s.replace(/\s*\|\s*/, ': ')).join(' -> ') }, children);
 }
 
 function transformChildren(parent: MdNode) {
