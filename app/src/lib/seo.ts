@@ -5,7 +5,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://docs.aseri
 export const SITE_NAME = 'Aserith Docs';
 export const OG_IMAGE_DEFAULT = '/og/default.png';
 
-const SERVICE_OG_IMAGES = new Set(['discord', 'atlas', 'docker-bao']);
+const SERVICE_OG_IMAGES = new Set(['discord', 'atlas', 'docker-bao', 'meridian']);
 
 export function ogImageForService(serviceSlug?: string): string {
   if (serviceSlug && SERVICE_OG_IMAGES.has(serviceSlug)) {

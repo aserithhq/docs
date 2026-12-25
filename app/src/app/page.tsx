@@ -11,8 +11,8 @@ import ThemeToggle from '@/components/ThemeToggle';
 export const metadata: Metadata = buildMetadata({
   path: '/',
   title: 'Aserith Docs · Multi-Service Documentation Hub',
-  description: 'Official documentation, setup guides, command references, and self-hosting manuals for Aserith for Discord, Atlas, docker-bao, and upcoming Aserith products.',
-  keywords: ['Aserith documentation', 'Aserith Discord bot docs', 'Atlas worldbuilding docs', 'docker-bao OpenBao docs'],
+  description: 'Official documentation, setup guides, command references, and self-hosting manuals for Aserith for Discord, Atlas, docker-bao, Meridian, and upcoming Aserith products.',
+  keywords: ['Aserith documentation', 'Aserith Discord bot docs', 'Atlas worldbuilding docs', 'docker-bao OpenBao docs', 'Meridian AI gateway docs'],
   type: 'website',
   image: '/og/default.png',
   imageAlt: 'Aserith Docs: Guides and reference for everything Aserith builds',
@@ -34,6 +34,11 @@ const SERVICE_VISUALS: Record<string, { art: string; mark: string; role: string 
     mark: '/brand/docker-bao-mark.svg',
     role: 'Docker secrets plugin',
   },
+  meridian: {
+    art: '/brand/meridian-art.webp',
+    mark: '/brand/meridian-mark.svg',
+    role: 'AI gateway & cache lab',
+  },
 };
 
 const POPULAR_SLUGS: { service: string; slug: string; note: string }[] = [
@@ -49,6 +54,10 @@ const POPULAR_SLUGS: { service: string; slug: string; note: string }[] = [
   { service: 'docker-bao', slug: 'configuration', note: 'Full x-openbao reference, rich paths, /dev/shm mounts, HA, and mTLS.' },
   { service: 'docker-bao', slug: 'auth-methods', note: 'AppRole, JWT, browser OIDC, userpass, LDAP, and OS keyring.' },
   { service: 'docker-bao', slug: 'diff-and-push', note: 'Compare local .env files and sync one-way with CAS.' },
+  { service: 'meridian', slug: 'getting-started', note: 'Install with Compose or binary, configure an alias, and send your first call.' },
+  { service: 'meridian', slug: 'providers', note: 'Translate OpenAI, Anthropic, Gemini, Bedrock, Vertex, Azure, and stream_mode.' },
+  { service: 'meridian', slug: 'features', note: 'blake3 prompt-cache diffing, live failover topology, budgets, and zero-log.' },
+  { service: 'meridian', slug: 'deploy', note: 'Production Compose, systemd, Caddy, Nginx, Apache, Traefik, and backups.' },
 ];
 
 export default async function HubPage() {

@@ -53,7 +53,8 @@
   :root:not([data-theme='dark']) .ds-hub-card-mark {
     filter: invert(1) hue-rotate(180deg) brightness(.72);
   }
-  :root:not([data-theme='dark']) .ds-hub-card-mark[data-mark='docker-bao'] {
+  :root:not([data-theme='dark']) .ds-hub-card-mark[data-mark='docker-bao'],
+  :root:not([data-theme='dark']) .ds-hub-card-mark[data-mark='meridian'] {
     filter: invert(1) hue-rotate(180deg) saturate(1.5) brightness(.72);
   }
   :root:not([data-theme='dark']) .ds-hub-card-art-meta {
@@ -107,7 +108,8 @@
 :root[data-theme='light'] .ds-hub-card-mark {
   filter: invert(1) hue-rotate(180deg) brightness(.72);
 }
-:root[data-theme='light'] .ds-hub-card-mark[data-mark='docker-bao'] {
+:root[data-theme='light'] .ds-hub-card-mark[data-mark='docker-bao'],
+:root[data-theme='light'] .ds-hub-card-mark[data-mark='meridian'] {
   filter: invert(1) hue-rotate(180deg) saturate(1.5) brightness(.72);
 }
 :root[data-theme='light'] .ds-hub-card-art-meta {

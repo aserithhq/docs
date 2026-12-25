@@ -7,7 +7,8 @@
 <p align="center">
   <a href="https://aserith.com/docs">Aserith Discord Bot</a> ·
   <a href="https://atlas.aserith.com">Atlas</a> ·
-  <a href="https://docs.aserith.com/docker-bao">docker-bao</a>
+  <a href="https://docs.aserith.com/docker-bao">docker-bao</a> ·
+  <a href="https://docs.aserith.com/meridian">Meridian</a>
 </p>
 
 ---
@@ -29,6 +30,9 @@ docs/
 │   ├── navigation.json
 │   └── content/
 ├── docker-bao/
+│   ├── navigation.json
+│   └── content/
+├── meridian/
 │   ├── navigation.json
 │   └── content/
 └── scripts/

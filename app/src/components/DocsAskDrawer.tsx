@@ -84,6 +84,11 @@ const STARTERS: Record<string, string[]> = {
     'How do diff and push work with CAS?',
     'How do I mount secret_files in /dev/shm?',
   ],
+  meridian: [
+    'How do I configure an upstream, alias, and virtual key?',
+    'How does blake3 prompt-cache diffing work without storing prompts?',
+    'How do I bridge stream-only upstreams with stream_mode?',
+  ],
 };
 
 function isInternalDocUrl(url: string): boolean {

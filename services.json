@@ -83,6 +83,30 @@
         { "label": "Auth Methods", "path": "/auth-methods" },
         { "label": "Diff & Push", "path": "/diff-and-push" }
       ]
+    },
+    {
+      "slug": "meridian",
+      "name": "Meridian",
+      "shortName": "Meridian",
+      "tagline": "Single-binary Rust AI gateway with prompt-cache diffing, failover topology, and zero-log budgets.",
+      "description": "Official documentation for Meridian: OpenAI/Anthropic/Gemini translation, blake3 prompt-cache diffing, auto-healing, live failover topology, scoped chaos lab, hierarchical budgets, and zero-log self-hosting.",
+      "contentPath": "meridian",
+      "appUrl": "https://aserith.com/projects/meridian",
+      "repoUrl": "https://github.com/aserithhq/meridian",
+      "keywords": [
+        "Meridian AI gateway",
+        "Rust AI router",
+        "prompt cache diffing",
+        "blake3 cache lab",
+        "LLM failover gateway",
+        "zero-log AI proxy"
+      ],
+      "quickLinks": [
+        { "label": "Getting Started", "path": "/getting-started" },
+        { "label": "Providers & Quirks", "path": "/providers" },
+        { "label": "Features & Privacy", "path": "/features" },
+        { "label": "Deploy", "path": "/deploy" }
+      ]
     }
   ]
 }

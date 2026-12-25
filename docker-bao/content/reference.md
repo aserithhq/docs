@@ -250,3 +250,5 @@ If `wrap_token: true` is set, the file can use either `BAO_SECRET_ID` or `BAO_WR
 - **OIDC redirect URI or `preferred_username` error:** Register `http://localhost:8250/oidc/callback` (or your `--listen-port`) in **both** OpenBao's `allowed_redirect_uris` and your IdP app. If `preferred_username` is missing, add `"oidc_scopes": ["profile", "email"]` to the OpenBao OIDC role.
 - **`insecure permissions (0644)` with `--strict-perms`:** Run `chmod 600 ~/.openbao/approle/*.env`.
 - **`secret_files` unreadable inside a non-root container:** Check `docker bao exec <service> -- stat -c '%a %u:%g' /run/secrets/<file>`, then use `mode: "0440"` with a shared group or align the container UID.
+
+For day-2 tasks (rotating AppRole `secret_id` or app secrets, rolling back KV v2 versions, upgrading, state paths, and uninstalling), see **[FAQ & Day-2 Operations](/docs/faq)**.

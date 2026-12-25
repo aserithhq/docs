@@ -25,3 +25,11 @@ Aserith (formerly ChilledChino) is a Discord bot and web workspace with **Eiryn*
 | **Aserith Together** | Discord + `/together` | [Group plans & 30-min availability grids](/docs/together/plans), [ranked-choice voting, RSVPs & voice handoff](/docs/together/sessions) |
 | **Aserith Finance** | Web `/finance` + Discord (`/crypto`) | [Terminal Overview](/docs/finance/overview), [Charts & Quant](/docs/finance/charts-and-quant), [Eiryn AI Desk](/docs/finance/eiryn-ai), [News Wire & Alerts](/docs/finance/news-wire-and-scoring), [Risk & Perps](/docs/finance/risk-and-perps) |
 | **Music & Web DJ** | Discord + `/music` | [Discord playback](/docs/music/playback), [Web DJ & playlists](/docs/music/web-dj), [crossfade, synced lyrics, autoplay, effects](/docs/music/advanced) |
+
+## Status
+
+| Item | Details |
+|---|---|
+| **Live app** | [aserith.com](https://aserith.com) |
+| **Docs source** | [github.com/aserithhq/docs/tree/master/discord](https://github.com/aserithhq/docs/tree/master/discord) |
+| **Surfaces** | Discord bot (user & server install) + web workspace |

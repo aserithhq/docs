@@ -20,7 +20,7 @@ If this is your first time here, open **[Getting Started](/docs/getting-started)
 - [Auth Methods](/docs/auth-methods) Choose machine auth (AppRole, wrapped `secret_id`, CI JWT) or human auth (browser OIDC, userpass, keyring).
 :::
 
-**Other pages:** [Diff & Push](/docs/diff-and-push) (sync local `.env` one-way into OpenBao) · [CI/CD & Zero-SSH](/docs/ci-cd) (automated server deploys) · [Reference & Troubleshooting](/docs/reference) (every command, env var, security detail, and error fix).
+**Other pages:** [Diff & Push](/docs/diff-and-push) (sync local `.env` one-way into OpenBao) · [CI/CD & Zero-SSH](/docs/ci-cd) (automated server deploys) · [Reference & Troubleshooting](/docs/reference) (every command, env var, security detail, and error fix) · [FAQ](/docs/faq) (rotating secrets, rollbacks, upgrades, and uninstalling).
 
 ## How it works
 
@@ -29,8 +29,11 @@ If this is your first time here, open **[Getting Started](/docs/getting-started)
 3. **Short-lived tokens:** Tokens minted via AppRole, JWT, or userpass/LDAP are revoked immediately via `/v1/auth/token/revoke-self`, even if a read fails halfway through.
 4. **Fail before deploy:** All targets are authenticated, read, transformed, and checked against `required_keys` before `docker compose` starts recreating containers.
 
-## Current status
+## Status
 
-- **Releases:** [GitHub Releases](https://github.com/aserithhq/docker-bao/releases)
-- **Repository:** `https://github.com/aserithhq/docker-bao` (open source, MIT license).
-- **Compatibility:** OpenBao (verified live on `2.7.4`) and HashiCorp Vault (verified live on `2.2.3`), KV v1 and KV v2.
+| Item | Details |
+|---|---|
+| **Repository** | [github.com/aserithhq/docker-bao](https://github.com/aserithhq/docker-bao) |
+| **Releases** | [GitHub Releases](https://github.com/aserithhq/docker-bao/releases) (Linux, macOS, Windows binaries + `SHA256SUMS.txt`) |
+| **License** | MIT |
+| **Compatibility** | OpenBao (`2.7.4`, live-verified) and HashiCorp Vault (`2.2.3`, live-verified), KV v1 & KV v2 |

@@ -7,34 +7,57 @@
       "url": "/docs"
     },
     {
-      "type": "page",
-      "name": "Getting Started",
-      "url": "/docs/getting-started"
+      "type": "folder",
+      "name": "Start Here",
+      "children": [
+        {
+          "type": "page",
+          "name": "Getting Started",
+          "url": "/docs/getting-started"
+        }
+      ]
     },
     {
-      "type": "page",
-      "name": "Configuration",
-      "url": "/docs/configuration"
+      "type": "folder",
+      "name": "Guides",
+      "children": [
+        {
+          "type": "page",
+          "name": "Configuration",
+          "url": "/docs/configuration"
+        },
+        {
+          "type": "page",
+          "name": "Auth Methods",
+          "url": "/docs/auth-methods"
+        },
+        {
+          "type": "page",
+          "name": "Diff & Push",
+          "url": "/docs/diff-and-push"
+        },
+        {
+          "type": "page",
+          "name": "CI/CD & Zero-SSH",
+          "url": "/docs/ci-cd"
+        }
+      ]
     },
     {
-      "type": "page",
-      "name": "Auth Methods",
-      "url": "/docs/auth-methods"
-    },
-    {
-      "type": "page",
-      "name": "Diff & Push",
-      "url": "/docs/diff-and-push"
-    },
-    {
-      "type": "page",
-      "name": "CI/CD & Zero-SSH",
-      "url": "/docs/ci-cd"
-    },
-    {
-      "type": "page",
-      "name": "Reference & Troubleshooting",
-      "url": "/docs/reference"
+      "type": "folder",
+      "name": "Reference",
+      "children": [
+        {
+          "type": "page",
+          "name": "Reference & Troubleshooting",
+          "url": "/docs/reference"
+        },
+        {
+          "type": "page",
+          "name": "FAQ",
+          "url": "/docs/faq"
+        }
+      ]
     }
   ]
 }

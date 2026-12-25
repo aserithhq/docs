@@ -21,3 +21,14 @@ Most lore tools mix finished canon with rough notes, character rumors, and story
 1. **Canon vs. Drafts:** Approved canon is read-only. Every edit happens inside a draft change set and only becomes canon after review.
 2. **History vs. Story Order:** Historical events live on a timeline graph. Story beats have their own presentation order, so flashbacks and non-linear chapters do not break the timeline.
 3. **Truth vs. Belief:** A fact says what is true. A belief says what a character thinks is true. A revelation says when the reader learns about it.
+
+## Status
+
+| Item | Details |
+|---|---|
+| **Live app** | [atlas.aserith.com](https://atlas.aserith.com) |
+| **Repository** | [github.com/aserithhq/atlas](https://github.com/aserithhq/atlas) |
+| **Releases** | [GitHub Releases](https://github.com/aserithhq/atlas/releases) |
+| **Container images** | `ghcr.io/aserithhq/atlas/server`, `web`, and `standalone` (`:latest`) |
+| **License** | Open source (see repository) |
+| **Integrations** | PostgreSQL, OIDC (Google / Entra ID), S3/R2 storage, remote MCP (OAuth 2.1) |

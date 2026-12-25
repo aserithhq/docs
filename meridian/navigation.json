@@ -1,0 +1,58 @@
+{
+  "name": "Aserith Meridian Documentation",
+  "children": [
+    {
+      "type": "page",
+      "name": "Overview",
+      "url": "/docs"
+    },
+    {
+      "type": "folder",
+      "name": "Start Here",
+      "children": [
+        {
+          "type": "page",
+          "name": "Getting Started",
+          "url": "/docs/getting-started"
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "Guides",
+      "children": [
+        {
+          "type": "page",
+          "name": "Providers & Compatibility",
+          "url": "/docs/providers"
+        },
+        {
+          "type": "page",
+          "name": "Features & Privacy",
+          "url": "/docs/features"
+        },
+        {
+          "type": "page",
+          "name": "Deploying in Production",
+          "url": "/docs/deploy"
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "Reference",
+      "children": [
+        {
+          "type": "page",
+          "name": "Reference & Troubleshooting",
+          "url": "/docs/reference"
+        },
+        {
+          "type": "page",
+          "name": "FAQ & Day-2 Operations",
+          "url": "/docs/faq"
+        }
+      ]
+    }
+  ]
+}

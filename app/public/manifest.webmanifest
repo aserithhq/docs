@@ -1,7 +1,7 @@
 {
   "name": "Aserith Docs",
   "short_name": "Aserith Docs",
-  "description": "Official documentation hub for Aserith for Discord, Atlas, and upcoming Aserith products.",
+  "description": "Official documentation hub for Aserith for Discord, Atlas, docker-bao, Meridian, and upcoming Aserith products.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#07080e",

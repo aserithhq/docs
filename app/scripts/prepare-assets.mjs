@@ -46,8 +46,16 @@ function extractTitle(body, fallback) {
   return fallback;
 }
 
+function clampDescription(text) {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= 160) return clean;
+  const cut = clean.slice(0, 157);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > 90 ? cut.slice(0, space) : cut).replace(/[,:;.\-\s]+$/, '')}...`;
+}
+
 function extractDescription(meta, body) {
-  if (meta.description) return meta.description.slice(0, 160);
+  if (meta.description) return clampDescription(meta.description);
   const p = body
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/```[\s\S]*?```/g, ' ')
