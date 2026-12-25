@@ -48,10 +48,6 @@ sudo install -o root -g root -m 0755 docker-bao /usr/libexec/docker/cli-plugins/
 cd ~ && rm -rf /tmp/dbao
 ```
 
-:::warning
-If a deploy script runs as `root` via `sudo`, Docker looks in `/usr/libexec/docker/cli-plugins/docker-bao` (or `$DOCKER_CONFIG/cli-plugins`). Keep both copies on the same version so manual runs and CI deploys behave identically.
-:::
-
 === macOS
 ```bash
 # 1. Download archive and checksums (swap darwin-aarch64 for darwin-x86_64 on Intel Macs)
@@ -106,6 +102,10 @@ cargo build --release --locked
 mkdir -p ~/.docker/cli-plugins
 install -m 0755 target/release/docker-bao ~/.docker/cli-plugins/docker-bao
 ```
+:::
+
+:::warning Linux `sudo` deploys
+If a deploy script runs as `root` via `sudo`, Docker looks in `/usr/libexec/docker/cli-plugins/docker-bao` (or `$DOCKER_CONFIG/cli-plugins`). Keep both copies on the same version so manual runs and CI deploys behave identically.
 :::
 
 Confirm Docker sees the plugin (and optionally verify its GitHub build provenance):

@@ -482,9 +482,14 @@ html, body {
 .docs-prose .docs-steps li { counter-increment: docs-step; position: relative; margin: 0; padding: 2px 0 2px 36px; }
 .docs-prose .docs-steps li::before { content: counter(docs-step); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 999px; background: hsl(var(--c-surface-2)); color: hsl(var(--c-accent-soft)); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
 .docs-prose .docs-cards ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-.docs-prose .docs-cards li { margin: 0; padding: 14px 16px; border-radius: 14px; background: hsl(var(--c-surface) / .85); display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: hsl(var(--c-sub)); transition: background .15s; }
+.docs-prose .docs-cards li { position: relative; margin: 0; padding: 14px 16px; border-radius: 14px; background: hsl(var(--c-surface) / .85); font-size: 13px; line-height: 1.55; color: hsl(var(--c-sub)); transition: background .15s; }
 .docs-prose .docs-cards li:hover { background: hsl(var(--c-surface-2)); }
-.docs-prose .docs-cards li a { font-size: 14px; font-weight: 600; color: hsl(var(--c-text)); text-decoration: none; }
+.docs-prose .docs-cards li:focus-within { outline: 2px solid hsl(var(--c-accent) / .65); outline-offset: 2px; }
+.docs-prose .docs-cards .docs-ref-wrap { position: static; }
+.docs-prose .docs-cards li > a:first-child,
+.docs-prose .docs-cards li > .docs-ref-wrap:first-child > a.docs-ref-link { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 600; color: hsl(var(--c-text)); text-decoration: none; }
+.docs-prose .docs-cards li > a:first-child::after,
+.docs-prose .docs-cards li > .docs-ref-wrap:first-child > a.docs-ref-link::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
 .docs-prose .docs-tabs { margin: 0 0 18px; border-radius: 14px; background: hsl(var(--c-surface) / .75); overflow: hidden; }
 .docs-prose .docs-tabs-bar { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px; background: hsl(var(--c-surface-2) / .55); }
 .docs-prose .docs-tab-btn { padding: 5px 12px; border: 0; border-radius: 9px; background: transparent; color: hsl(var(--c-sub)); font-size: 12.5px; cursor: pointer; }
